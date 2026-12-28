@@ -395,10 +395,18 @@ button {
 .reach {
   display: none;
 }
-@media (max-width: 71rem) {
-  .tabs,
-  .top-call,
+@media (max-width: 83rem) {
+  .top-call {
+    display: none;
+  }
+}
+@media (max-width: 47rem) {
   .top .button {
+    display: none;
+  }
+}
+@media (max-width: 77rem) {
+  .tabs {
     display: none;
   }
   .menu-button {

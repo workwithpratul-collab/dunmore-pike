@@ -203,6 +203,22 @@ test("the questions can be answered by keyboard alone", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "When was it?" })).toBeFocused();
 });
 
+test("the top bar never runs off the screen", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a phone has one width");
+  await visit(page, "cases/");
+  for (const width of [820, 1024, 1180, 1240, 1280, 1300, 1366, 1440]) {
+    await page.setViewportSize({ width, height: 760 });
+    const right = await page.evaluate(() =>
+      Math.max(
+        ...[...document.querySelectorAll(".top a, .top button")]
+          .filter((n) => /** @type {HTMLElement} */ (n).offsetWidth)
+          .map((n) => n.getBoundingClientRect().right),
+      ),
+    );
+    expect(right, String(width)).toBeLessThan(width - 15);
+  }
+});
+
 test("the steps open one at a time and fit one screen", async ({ page }) => {
   await visit(page, "next/");
   const path = page.locator("#path");

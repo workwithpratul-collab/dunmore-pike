@@ -968,3 +968,24 @@
     transform: translateY(0.5em);
   }
 }
+
+/* A window that is nearly square: the table keeps its full width at the bottom, and the dark above it holds the words. */
+@media (min-aspect-ratio: 9500/10000) and (max-aspect-ratio: 16/10) {
+  .table-in {
+    background: #150c07;
+  }
+  .table-pic img,
+  .table-film,
+  .table-dawn {
+    inset: auto 0 0;
+    height: 56.25vw;
+    mask-image: linear-gradient(transparent, #000 24%);
+  }
+  .table-title {
+    top: 46%;
+  }
+}
+/* Once the film has taken over, the still behind it goes, so it never shows through. */
+.working:has(.table-film[data-ready]) .table-pic {
+  visibility: hidden;
+}

@@ -52,7 +52,7 @@ export function startPage() {
     }
   });
   all("a", menu).forEach((a) => a.addEventListener("click", () => set(false)));
-  matchMedia("(min-width: 71.01rem)").addEventListener(
+  matchMedia("(min-width: 77.01rem)").addEventListener(
     "change",
     (e) => e.matches && menu.classList.contains("open") && set(false),
   );
