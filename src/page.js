@@ -1,5 +1,6 @@
 // Inner pages: start the shared parts, then only what this page needs.
 import { startPage } from "./ui/chrome.js";
+import { startShots } from "./ui/shot.js";
 import "./styles/pages.css";
 
 startPage();
@@ -16,4 +17,7 @@ const tools = {
 };
 /** Showing the page and building the tool happen in one go, before the next picture is drawn. */
 const show = () => document.documentElement.classList.remove("tool");
-(tools[at ?? ""]?.() ?? Promise.resolve(() => {})).then((start) => (show(), start()), show);
+(tools[at ?? ""]?.() ?? Promise.resolve(() => {})).then(
+  (start) => (show(), start(), startShots()),
+  show,
+);

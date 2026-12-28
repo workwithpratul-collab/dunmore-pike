@@ -203,6 +203,23 @@ test("the questions can be answered by keyboard alone", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "When was it?" })).toBeFocused();
 });
 
+test("the steps open one at a time and fit one screen", async ({ page }) => {
+  await visit(page, "next/");
+  const path = page.locator("#path");
+  const h = await path.evaluate((n) => n.getBoundingClientRect().bottom / innerHeight);
+  expect(h).toBeLessThan(1.01);
+  const next = path.getByRole("button", { name: "Next step" });
+  for (let i = 0; i < 5; i++) await next.click();
+  await expect(next).toBeHidden();
+  await expect(path.getByRole("button", { name: "Paid, or to court" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await path.getByRole("button", { name: "You heal, we collect" }).click();
+  await expect(path).toContainText("with your doctor");
+  await expect(path.locator("[aria-expanded=true]")).toHaveCount(1);
+});
+
 test("pages know whether they are later or earlier in the menu", async ({ page }) => {
   await visit(page, "trucks/");
   const turn = () => page.evaluate(() => document.documentElement.dataset.turn);
