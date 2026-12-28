@@ -15,3 +15,6 @@
 - **Enquiries stay in the browser** (`src/data/store.js`). A real firm replaces that one file with calls to its own server.
 - **Pages know the order of the menu.** The next sheet slides in from the right, an earlier one from the left.
 - **The Spanish page is written, not machine-switched,** and only holds what the firm can also do in Spanish.
+- **The film pulls back while the folder is open,** so the whole folder stays on the table. Nothing that matters is cut off by the edge of the screen.
+- **The People page is a tool.** Someone taps a worry and sees who deals with it, and how soon.
+- **An iPhone shows about 660 pixels between its bars.** Every section is checked at that height.
