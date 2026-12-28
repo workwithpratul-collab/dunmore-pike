@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>Truck crashes: records do not wait | Dunmore Pike (concept)</title>
+    <meta
+      name="description"
+      content="A truck keeps records of its driver, its brakes and its last seconds. Some may be thrown away after a few months. See what fades, and when."
+    />
+  </head>
+  <body data-at="trucks">
+    <!-- top -->
+    <main id="main">
+      <header class="intro wrap">
+        <h1>A truck keeps records. <br />Not for long.</h1>
+        <p class="lead">
+          Move the days forward and watch what can legally disappear, or simply wash away.
+        </p>
+      </header>
+      <section class="fade wrap" id="fade" aria-label="What is left after a number of days">
+        <div class="fade-bar">
+          <output class="fade-day serif" for="days">Day 1</output>
+          <input
+            id="days"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="1"
+            aria-label="Days since the crash"
+          />
+          <p class="fade-say" aria-live="polite"></p>
+        </div>
+        <ul class="fade-list"></ul>
+        <p class="small-print">
+          Federal rules set the shortest time a trucking company must keep some papers:
+          <a
+            href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396/section-396.11"
+            >inspection reports, three months</a
+          >,
+          <a
+            href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.8"
+            >driver hours, six months</a
+          >,
+          <a
+            href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396/section-396.3"
+            >maintenance files, one year</a
+          >. The other times are typical, not rules. Companies often keep more, and some keep less.
+        </p>
+      </section>
+      <section class="band dark-band">
+        <div class="wrap two">
+          <h2>One letter can stop the clock</h2>
+          <div>
+            <p class="lead">
+              Soon after you sign with us, we write to the trucking company and ask it to keep
+              everything: the truck, its computer, the phone records and the camera. After that
+              letter, throwing things away can count against it.
+            </p>
+            <p class="gap"><a class="button" href="../check/#truck">Check my truck case</a></p>
+          </div>
+        </div>
+      </section>
+      <section class="band wrap two">
+        <h2>More than one company may answer for it</h2>
+        <ul class="plain">
+          <li><b>The driver</b><span>Speed, sleep, a phone in the hand</span></li>
+          <li>
+            <b>The trucking company</b><span>Hiring, training, a schedule nobody could keep</span>
+          </li>
+          <li><b>The loader</b><span>A load that was too heavy or not tied down</span></li>
+          <li><b>The repair shop</b><span>Brakes and tires that were signed off</span></li>
+        </ul>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

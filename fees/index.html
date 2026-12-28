@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>Fees: nothing unless we recover money | Dunmore Pike (concept)</title>
+    <meta
+      name="description"
+      content="No fee unless we recover money for you. See the order a recovery is paid in, with your own example number."
+    />
+  </head>
+  <body data-at="fees">
+    <!-- top -->
+    <main id="main">
+      <header class="intro wrap">
+        <h1>You owe no fee <br />unless we win you money</h1>
+        <p class="lead">
+          Our fee is a share of what we recover. It is written in the agreement you sign, in plain
+          words, before any work starts.
+        </p>
+      </header>
+      <section class="split wrap" id="split" aria-label="Example split of a recovery">
+        <div class="split-top">
+          <label for="amount">Pick an example amount</label>
+          <output class="split-sum serif" for="amount">$60,000</output>
+          <input id="amount" type="range" min="10" max="300" value="60" step="5" />
+        </div>
+        <div class="split-bar" aria-hidden="true">
+          <i class="fee"></i><i class="costs"></i><i class="medical"></i><i class="you"></i>
+        </div>
+        <dl class="split-list">
+          <div>
+            <dt>Our fee, one third</dt>
+            <dd data-part="fee"></dd>
+          </div>
+          <div>
+            <dt>Case costs</dt>
+            <dd data-part="costs"></dd>
+          </div>
+          <div>
+            <dt>Medical bills</dt>
+            <dd data-part="medical"></dd>
+          </div>
+          <div class="you">
+            <dt>You</dt>
+            <dd data-part="you"></dd>
+          </div>
+        </dl>
+        <p class="small-print">
+          This only shows the order money is paid in. It is not what your case is worth, and nobody
+          can tell you that from a website. The fee, costs and bills here are sample numbers.
+        </p>
+      </section>
+      <section class="band wrap two">
+        <h2>What costs what</h2>
+        <ul class="plain">
+          <li>
+            <b>The first call</b><span>Free, and it stays free if we are not the right firm.</span>
+          </li>
+          <li>
+            <b>The crash report, records, experts</b
+            ><span>We pay as the case goes. They come back to us only out of a recovery.</span>
+          </li>
+          <li>
+            <b>If we recover nothing</b
+            ><span
+              >You owe no fee. Your agreement says what happens with costs. Ask us to read that line
+              aloud.</span
+            >
+          </li>
+          <li>
+            <b>If we go to court</b
+            ><span
+              >The share can change if a lawsuit is filed. The number is in the agreement from day
+              one.</span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="band dark-band">
+        <div class="wrap two">
+          <h2>Ask any firm these four things</h2>
+          <ol class="count">
+            <li>Is your share taken before or after the costs?</li>
+            <li>Do I owe costs if we lose?</li>
+            <li>Who will talk to my doctors about the bills?</li>
+            <li>Who will I speak to when I call, by name?</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

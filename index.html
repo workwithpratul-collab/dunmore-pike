@@ -1,1 +1,266 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dunmore Pike (concept, in progress)</title><body style="font:18px/1.5 system-ui;display:grid;place-content:center;min-height:100svh;margin:0;padding:24px"><p>Dunmore Pike. Concept website, being built.</p></body></html>
+<!doctype html>
+<html lang="en" data-root="./">
+  <head>
+    <!-- head -->
+    <title>Dunmore Pike | Injury law in San Antonio (concept)</title>
+    <meta
+      name="description"
+      content="Hurt in a crash in San Antonio? Bring the bills, the letters and the photos. We turn them into one case file, and you pay no fee unless we recover money for you."
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="film/hero-d.webp"
+      media="(min-aspect-ratio: 95/100)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="film/hero-t.webp"
+      media="(max-aspect-ratio: 9499/10000)"
+      fetchpriority="high"
+    />
+    <script>
+      document.documentElement.classList.add("wait");
+      // If the page script never arrives, the words still do.
+      setTimeout(() => document.documentElement.classList.add("lit", "shown"), 9500);
+      try {
+        if (sessionStorage.seen || matchMedia("(prefers-reduced-motion: reduce)").matches)
+          document.documentElement.classList.add("lit", "shown");
+      } catch {}
+    </script>
+  </head>
+  <body data-hero>
+    <!-- top -->
+    <main id="main">
+      <section class="table dark" id="table" aria-label="Your case, put in order">
+        <div class="table-in">
+          <picture class="table-pic">
+            <source media="(max-aspect-ratio: 9499/10000)" srcset="film/hero-t.webp" />
+            <img
+              src="film/hero-d.webp"
+              alt="A walnut table in morning light covered with crash photos, a hospital bill, an insurance letter, keys and a phone with cracked glass"
+              width="2880"
+              height="1620"
+              fetchpriority="high"
+            />
+          </picture>
+          <canvas class="table-film" aria-hidden="true"></canvas>
+          <video
+            class="table-dawn"
+            muted
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+            tabindex="-1"
+          ></video>
+          <div class="table-shade" aria-hidden="true"></div>
+          <div class="table-title">
+            <h1>It is a lot.<br />Bring all of it.</h1>
+            <p class="lead">
+              Injury law for people hurt in crashes around San Antonio. You pay no fee unless we
+              recover money for you.
+            </p>
+            <div class="table-act">
+              <a class="button" href="check/">Check my case</a>
+              <a class="link" href="tel:+12105550138">(210) 555-0138</a>
+            </div>
+          </div>
+          <p class="table-hint" aria-hidden="true">Scroll to put it in order</p>
+          <div class="table-steps">
+            <p class="table-line serif" aria-live="polite"></p>
+            <ol class="table-tabs"></ol>
+          </div>
+          <a class="table-skip" href="#closer">Skip the film</a>
+        </div>
+      </section>
+
+      <section class="order dark" id="order" aria-labelledby="order-h">
+        <div class="wrap">
+          <h2 id="order-h">Then we put it in order</h2>
+          <div class="order-film">
+            <video
+              muted
+              playsinline
+              preload="none"
+              poster="film/hero-t.webp"
+              aria-label="Papers move from a messy table into one case file"
+            ></video>
+            <p class="order-line serif" aria-live="polite"></p>
+          </div>
+          <div class="order-tabs" role="group" aria-label="Parts of the file"></div>
+        </div>
+      </section>
+
+      <section class="closer" id="closer" aria-labelledby="closer-h">
+        <div class="wrap closer-in">
+          <div class="closer-words">
+            <h2 id="closer-h">What each piece proves</h2>
+            <div class="closer-list" role="group" aria-label="Things on the table"></div>
+          </div>
+          <div class="closer-view">
+            <div class="closer-pics"></div>
+            <p class="swipe-hint">Swipe the photo for the next piece</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="letter" id="letter" aria-labelledby="letter-h">
+        <div class="letter-stage">
+          <img
+            src="close/letter.webp"
+            alt="A letter from an insurance company offering 1,850 dollars as full and final settlement"
+            width="1600"
+            height="1200"
+            loading="lazy"
+          />
+          <svg
+            class="letter-marks"
+            viewBox="0 0 1600 1200"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          ></svg>
+        </div>
+        <div class="letter-words">
+          <h2 id="letter-h">Do not sign this one yet</h2>
+          <p class="lead">
+            A quick offer often arrives before you know how hurt you are. Read three lines slowly.
+          </p>
+          <ol class="letter-notes">
+            <li>
+              <button type="button" data-mark="final">
+                <span>“Full and final settlement”</span>
+              </button>
+              <p>
+                Sign, and the claim is usually over. That holds even if you need surgery next month.
+              </p>
+            </li>
+            <li>
+              <button type="button" data-mark="days"><span>“Ten (10) days”</span></button>
+              <p>That is their date, not the law's. Ask an attorney what your real deadline is.</p>
+            </li>
+            <li>
+              <button type="button" data-mark="statement"><span>“A brief statement”</span></button>
+              <p>
+                It is recorded, and it can be quoted later. You can say you would like advice first.
+              </p>
+            </li>
+          </ol>
+          <a class="button" href="check/#letter">Ask about a letter I got</a>
+        </div>
+      </section>
+
+      <section class="hundred" id="hundred" aria-labelledby="hundred-h">
+        <div class="wrap">
+          <div class="hundred-top">
+            <h2 id="hundred-h">Where every $100 goes</h2>
+            <p class="lead">
+              No bill arrives while the case is open. If we recover money, this is the order it is
+              paid in. If we do not, you owe us no fee.
+            </p>
+          </div>
+          <div
+            class="bills"
+            role="img"
+            aria-label="Sample split of 100 dollars: 33 to the firm, 7 for case costs, 22 for medical bills, 38 to you"
+          ></div>
+          <dl class="hundred-list">
+            <div>
+              <dt>Our fee</dt>
+              <dd>$33</dd>
+            </div>
+            <div>
+              <dt>Case costs</dt>
+              <dd>$7</dd>
+            </div>
+            <div>
+              <dt>Medical bills</dt>
+              <dd>$22</dd>
+            </div>
+            <div class="you">
+              <dt>You</dt>
+              <dd>$38</dd>
+            </div>
+          </dl>
+          <p class="small-print">
+            A made-up example to show the order, not a promise or an average. Your split is written
+            in your agreement, and you see every line before you accept anything.
+            <a href="fees/">How our fee works</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="ask" id="ask" aria-labelledby="ask-h">
+        <div class="wrap">
+          <h2 id="ask-h">What happened?</h2>
+          <p class="lead">Five short questions. A person reads your answers, not a machine.</p>
+          <div class="ask-cards">
+            <a href="check/#car"
+              ><b>Car crash</b><span>Another driver, a rideshare, a hit and run</span></a
+            >
+            <a href="check/#truck"><b>Truck crash</b><span>Semi, delivery van, work truck</span></a>
+            <a href="check/#bike"
+              ><b>Motorcycle or bicycle</b><span>On the road or a trail crossing</span></a
+            >
+            <a href="check/#walk"
+              ><b>Hit while walking</b><span>Crosswalk, parking lot, sidewalk</span></a
+            >
+            <a href="check/#fall"
+              ><b>A bad fall</b><span>Wet floor, broken step, poor light</span></a
+            >
+            <a href="check/#other"><b>Something else</b><span>Tell us in your own words</span></a>
+          </div>
+          <p class="small-print">If anyone is in danger right now, call 911 first.</p>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-h">
+        <div class="wrap faq-in">
+          <h2 id="faq-h">What people ask us first</h2>
+          <div>
+            <details class="ask-one">
+              <summary>Do I have to talk to the other driver's insurance company?</summary>
+              <p>
+                You can say you would like advice first, and leave it there. Your own policy may ask
+                you to report the crash, so tell your own insurer that it happened.
+              </p>
+            </details>
+            <details class="ask-one">
+              <summary>How long do I have?</summary>
+              <p>
+                In Texas many injury claims have to be filed within two years. Some have to be
+                raised much sooner, and there are exceptions. Only an attorney who knows the facts
+                can tell you your date, so ask early.
+              </p>
+            </details>
+            <details class="ask-one">
+              <summary>What if part of it was my fault?</summary>
+              <p>
+                Tell us anyway. Texas can reduce what you recover by your share of the blame, and
+                you generally recover nothing if you were more than half responsible. Who carries
+                which share is often what the case is about.
+              </p>
+            </details>
+            <details class="ask-one">
+              <summary>I have not seen a doctor. Should I?</summary>
+              <p>
+                If something hurts, yes, for your health before anything else. Some injuries show up
+                days later. Go even if you never call a lawyer.
+              </p>
+            </details>
+            <details class="ask-one">
+              <summary>Does this website make you my lawyer?</summary>
+              <p>
+                No. That starts when we both sign an agreement. Until then, please do not send
+                anything secret through the site.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>
