@@ -1530,3 +1530,17 @@ a[href^="tel:"] {
 [data-at] main {
   overflow-x: clip;
 }
+@media (max-width: 47rem) and (max-height: 45rem) {
+  .check textarea {
+    min-height: 0;
+    height: 2.9rem;
+  }
+  .check .field {
+    margin-bottom: 0;
+  }
+  .check .field input,
+  .check .field select {
+    min-height: 2.75rem;
+    padding-block: 0.3rem;
+  }
+}
