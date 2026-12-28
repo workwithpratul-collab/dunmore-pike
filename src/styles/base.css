@@ -293,13 +293,10 @@ button {
   text-decoration: none;
   white-space: nowrap;
   border-radius: 0.65rem 0.65rem 0 0;
-  transition:
-    background 0.25s,
-    height 0.25s var(--ease);
+  transition: background 0.25s;
 }
 .tabs a:hover {
   background: rgb(255 255 255 / 0.13);
-  height: 3.05rem;
 }
 .tabs a[aria-current] {
   background: var(--paper);
@@ -513,7 +510,7 @@ button {
 }
 .foot-small {
   grid-column: 1/-1;
-  max-width: 96ch;
+  max-width: 40rem;
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--on-dark-2);

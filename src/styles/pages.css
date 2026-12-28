@@ -29,6 +29,9 @@ p.gap:not(:has(a)) {
 .dark-band :focus-visible {
   outline-color: var(--mari);
 }
+.tint {
+  background: var(--paper-2);
+}
 .on-dark-2 {
   color: var(--on-dark-2);
 }
@@ -90,7 +93,7 @@ p.gap:not(:has(a)) {
 /* What we handle: a drawer of files */
 .drawer {
   background: #cfd9d1;
-  padding: 2.2rem 0 0;
+  padding: 2.2rem 0 0.7rem;
   overflow: clip;
 }
 .drawer-files {

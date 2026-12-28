@@ -47,7 +47,7 @@ const layout = {
       return faq(html)
         .replace("<!-- head -->", () => part("head"))
         .replace("<!-- top -->", () => part("top"))
-        .replace("<!-- end -->", () => part("end"))
+        .replace("<!-- end -->", () => part(here === "es" ? "end-es" : "end"))
         .replaceAll("%root%", root)
         .replaceAll(`data-page="${here || "home"}"`, 'aria-current="page"')
         .replace(/ data-page="[a-z]+"/g, "");
