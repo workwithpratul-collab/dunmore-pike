@@ -18,3 +18,6 @@
 - **The film pulls back while the folder is open,** so the whole folder stays on the table. Nothing that matters is cut off by the edge of the screen.
 - **The People page is a tool.** Someone taps a worry and sees who deals with it, and how soon.
 - **An iPhone shows about 660 pixels between its bars.** Every section is checked at that height.
+- **"What happens next" is one screen.** Six steps on one side, the table on the other. Each step opens its own close-up out of a small box.
+- **On a phone the intake desk shows the list or one enquiry.** The phone's back button goes back to the list.
+- **The top bar drops the phone number first, then turns into a menu.** The main button never leaves the screen (tested from 820 to 1440 pixels).
