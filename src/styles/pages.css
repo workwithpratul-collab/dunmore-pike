@@ -1439,3 +1439,94 @@ a[href^="tel:"] {
     height: 7.4rem;
   }
 }
+
+/* Phones: every tool in one screen */
+@media (max-width: 47rem) {
+  .drawer {
+    padding-block: 1.2rem 0;
+  }
+  .file {
+    margin-top: 0.85rem;
+  }
+  .file-tab {
+    min-height: 2.8rem;
+    font-size: 1.25rem;
+    padding-block: 0.1rem;
+  }
+  .file-in p,
+  .file-in li {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .file-in > div {
+    padding-bottom: 0.4rem;
+  }
+  /* The three people stay small until one of them answers. */
+  .crew {
+    padding-block: 1rem 0.8rem;
+    min-height: 0;
+  }
+  .crew h1 {
+    font-size: clamp(1.8rem, 8.4vw, 3rem);
+    white-space: nowrap;
+  }
+  .crew header .lead {
+    display: none;
+  }
+  .crew h1 br {
+    display: none;
+  }
+  .crew-asks {
+    margin: 0.7rem 0 0.6rem;
+  }
+  .crew-says {
+    min-height: 9.4rem;
+  }
+  .crew .people {
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .crew .people article:not(.on) {
+    grid-template-columns: 1fr;
+    padding-block: 0.4rem;
+  }
+  .crew .people article:not(.on) :is(.face, p) {
+    display: none;
+  }
+}
+@media (max-width: 47rem) and (max-height: 58rem) {
+  .shot-tall {
+    display: none;
+  }
+}
+@media (max-width: 47rem) and (max-height: 45rem) {
+  .fade-list li {
+    min-height: 5.2rem;
+    padding: 0.45rem 0.7rem;
+  }
+  .fade .small-print {
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+}
+
+/* On a phone the desk shows the list, or one file. The phone's own back button goes back to the list. */
+.desk-back {
+  display: none;
+}
+@media (max-width: 61rem) {
+  .desk:not(.reading) .desk-file,
+  .desk.reading :is(.desk-top, .desk-list-wrap) {
+    display: none;
+  }
+  .desk-back {
+    display: inline-flex;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* A tilted paper never makes the page wider than the screen. */
+[data-at] main {
+  overflow-x: clip;
+}

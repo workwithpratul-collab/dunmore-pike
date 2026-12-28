@@ -20,6 +20,14 @@ export function startDesk() {
   let leads = readLeads();
   let open = location.hash.slice(1);
   if (!leads.some((l) => l.id === open)) open = callOrder(leads)[0]?.id ?? leads[0]?.id ?? "";
+  const narrow = () => matchMedia("(max-width: 61rem)").matches;
+  /** On a phone the address says which file is open, so going back shows the list again. */
+  const turn = () => {
+    const id = location.hash.slice(1);
+    const known = leads.some((l) => l.id === id);
+    root.classList.toggle("reading", known);
+    if (known) open = id;
+  };
   /** @param {string} id @param {Partial<import("../domain/cases.js").Lead>} change */
   const edit = (id, change) => {
     leads = leads.map((l) => (l.id === id ? { ...l, ...change } : l));
@@ -32,6 +40,7 @@ export function startDesk() {
     const u = urgency(l);
     const b = el("button", `lead-card u${l.stage === "new" ? u.level : 0}`);
     b.type = "button";
+    b.dataset.id = l.id;
     b.setAttribute("aria-current", String(l.id === open));
     const top = el("span", "lead-name", l.name);
     const time = el(
@@ -49,11 +58,10 @@ export function startDesk() {
       el("span", "lead-why", l.stage === "new" ? u.why[0] : (l.notes.at(-1)?.text ?? "")),
     );
     b.addEventListener("click", () => {
+      if (narrow()) return void (location.hash = l.id);
       open = l.id;
       draw();
-      const f = need(".desk-file", root);
-      if (innerWidth < 900) f.scrollIntoView({ behavior: "smooth", block: "start" });
-      f.focus({ preventScroll: true });
+      need(".desk-file", root).focus({ preventScroll: true });
     });
     li.append(b);
     return li;
@@ -117,7 +125,10 @@ export function startDesk() {
       d.append(el("dt", "", k), el("dd", "", v));
       dl.append(d);
     }
-    f.replaceChildren(head, why, dl);
+    const back = el("button", "link desk-back", "All enquiries");
+    back.type = "button";
+    back.addEventListener("click", () => (location.hash = ""));
+    f.replaceChildren(back, head, why, dl);
     if (l.words) f.append(el("blockquote", "", `“${l.words}”`));
     const ck = el("label", "conflict");
     const box = el("input");
@@ -190,7 +201,17 @@ export function startDesk() {
     open = callOrder(leads)[0]?.id ?? "";
     draw();
   });
+  turn();
   draw();
+  addEventListener("hashchange", () => {
+    const was = open;
+    turn();
+    draw();
+    if (!narrow()) return;
+    scrollTo({ top: 0, behavior: "instant" });
+    if (root.classList.contains("reading")) need(".desk-file", root).focus({ preventScroll: true });
+    else root.querySelector(`[data-id="${was}"]`)?.scrollIntoView({ block: "center" });
+  });
   setInterval(() => {
     root
       .querySelectorAll("[data-at]")
