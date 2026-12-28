@@ -161,14 +161,17 @@ export function startOrder() {
     });
     tabs.append(b);
   });
+  let watching = false;
+  /** Runs while the film plays. The length may not be known yet when it starts. */
   const follow = () => {
-    if (video.paused || !video.duration) return;
-    const t = video.currentTime / video.duration;
-    if (stop === Infinity) mark(Math.max(0, stepAt(t)));
-    if (t >= stop) video.pause();
+    watching = !video.paused;
+    if (!watching) return;
+    const t = video.currentTime / (video.duration || Infinity);
+    if (stop === Infinity) mark(stepAt(t));
+    else if (t >= stop && !video.seeking) video.pause();
     requestAnimationFrame(follow);
   };
-  video.addEventListener("play", follow);
+  video.addEventListener("play", () => watching || follow());
   line.textContent = "First, a clean file.";
   let played = false;
   new IntersectionObserver(

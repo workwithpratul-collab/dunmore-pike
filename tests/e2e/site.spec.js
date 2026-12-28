@@ -86,6 +86,17 @@ test("on a phone the film is one screen and moves by tapping", async ({ page, is
     "true",
   );
   await expect(order.locator(".order-line")).toContainText("Do not sign");
+  // It plays that part and stops there.
+  const film = order.locator("video");
+  const at = () =>
+    film.evaluate((v) =>
+      /** @type {HTMLVideoElement} */ (v).paused
+        ? /** @type {HTMLVideoElement} */ (v).currentTime /
+          /** @type {HTMLVideoElement} */ (v).duration
+        : 0,
+    );
+  await expect.poll(at, { timeout: 8000 }).toBeGreaterThan(0.6);
+  expect(await at()).toBeLessThan(0.75);
   const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
   expect(screens).toBeLessThan(11);
 });
