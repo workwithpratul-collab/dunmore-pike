@@ -943,3 +943,14 @@
 [data-hero] .top:not(.solid) .brand span {
   color: #e6ebe7;
 }
+@media (max-aspect-ratio: 9499/10000) {
+  .table-pic img,
+  .table-dawn {
+    object-position: 70% 50%;
+  }
+}
+@media (max-aspect-ratio: 9499/10000) and (min-width: 47rem) {
+  .table-title .lead {
+    font-size: 1.4rem;
+  }
+}
