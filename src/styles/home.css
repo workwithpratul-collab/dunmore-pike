@@ -24,6 +24,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* The front corner of the letter stays in the picture on wide, low screens. */
+  object-position: 50% 88%;
 }
 .table-film {
   opacity: 0;

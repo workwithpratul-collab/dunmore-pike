@@ -60,7 +60,7 @@ function dawn(root, s) {
 /** @param {HTMLElement} root */
 function film(root) {
   const canvas = /** @type {HTMLCanvasElement} */ (need(".table-film", root));
-  const roll = new Film(canvas, frames(`${ROOT}film/w/`, FRAMES));
+  const roll = new Film(canvas, frames(`${ROOT}film/w/`, FRAMES), { x: 0.5, y: 0.88 });
   const go = () => roll.load();
   if (page.classList.contains("shown")) go();
   else addEventListener("shown", go, { once: true });
