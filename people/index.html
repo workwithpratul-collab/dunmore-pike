@@ -11,38 +11,47 @@
   <body data-at="people">
     <!-- top -->
     <main id="main">
-      <header class="intro wrap">
-        <h1>You will know our names</h1>
-        <p class="lead">Each file has three people on it, and you get all three numbers.</p>
-      </header>
-      <section class="people wrap" aria-label="The three people on your file">
-        <article>
-          <div class="face" role="img" aria-label="Space for a photo of the attorney">
-            <span>Photo of a real attorney goes here</span>
-          </div>
-          <h2>Your attorney</h2>
-          <p>Reads your file, signs the letters, and stands up in court if it comes to that.</p>
-          <p class="quiet">A real firm lists the bar number, schools and languages here.</p>
-        </article>
-        <article>
-          <div class="face" role="img" aria-label="Space for a photo of the case manager">
-            <span>Photo of a real case manager goes here</span>
-          </div>
-          <h2>Your case manager</h2>
-          <p>Knows where every bill is. Calls you every two weeks, even when there is no news.</p>
-          <p class="quiet">The person you will speak to most.</p>
-        </article>
-        <article>
-          <div class="face" role="img" aria-label="Space for a photo of the first contact">
-            <span>Photo of a real first contact goes here</span>
-          </div>
-          <h2>Your first call</h2>
-          <p>
-            Picks up day or night, in English or Spanish, and writes it all down once so you do not
-            repeat it.
+      <section class="crew wrap" id="crew">
+        <header>
+          <h1>You will know our names</h1>
+          <p class="lead">
+            Three people on every file, and you get all three numbers. Tap what is on your mind and
+            see who answers.
           </p>
-          <p class="quiet">Not a call center in another state.</p>
-        </article>
+        </header>
+        <div class="crew-asks" role="group" aria-label="What is on your mind?"></div>
+        <div class="people">
+          <article data-who="first">
+            <div class="face" role="img" aria-label="Space for a photo of the first contact">
+              <span>Real photo here</span>
+            </div>
+            <div>
+              <h2>Your first call</h2>
+              <p>Picks up day or night, in English or Spanish, and writes it all down once.</p>
+            </div>
+          </article>
+          <article data-who="manager">
+            <div class="face" role="img" aria-label="Space for a photo of the case manager">
+              <span>Real photo here</span>
+            </div>
+            <div>
+              <h2>Your case manager</h2>
+              <p>
+                Knows where every bill is. Calls you every two weeks, even when there is no news.
+              </p>
+            </div>
+          </article>
+          <article data-who="attorney">
+            <div class="face" role="img" aria-label="Space for a photo of the attorney">
+              <span>Real photo here</span>
+            </div>
+            <div>
+              <h2>Your attorney</h2>
+              <p>Reads your file, signs the letters, and stands up in court if it comes to that.</p>
+            </div>
+          </article>
+        </div>
+        <div class="crew-says" aria-live="polite"></div>
       </section>
       <section class="band dark-band">
         <div class="wrap two">

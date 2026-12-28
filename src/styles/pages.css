@@ -130,7 +130,7 @@ p.gap:not(:has(a)) {
   content: "";
   position: absolute;
   bottom: calc(100% - 1px);
-  left: calc(var(--i) * 15%);
+  left: min(var(--i) * 15%, 62%);
   width: min(13rem, 34%);
   height: 0.85rem;
   background: inherit;
@@ -447,35 +447,115 @@ i.you {
   border-radius: 0.2rem 0.6rem 0.2rem 0.2rem;
 }
 
-/* People */
+/* People: three cards, and a note slides out from under the one who answers */
+.crew {
+  padding-block: clamp(1.4rem, 5svh, 4rem) clamp(2rem, 6svh, 4.5rem);
+  min-height: calc(100svh - var(--top));
+  display: flex;
+  flex-direction: column;
+}
+.crew header {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0.6rem 4rem;
+  align-items: end;
+}
+.crew h1 {
+  font-size: clamp(2.4rem, min(4.8vw, 9svh), 5rem);
+}
+.crew-asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: clamp(1rem, 3.6svh, 2.2rem) 0 clamp(1rem, 3svh, 1.8rem);
+}
+.crew-asks button {
+  min-height: 2.75rem;
+  padding: 0.35rem 1.1rem;
+  background: var(--paper-2);
+  font-weight: 560;
+  border-radius: 0.6rem 0.6rem 0.15rem 0.15rem;
+  transition: background 0.2s;
+}
+.crew-asks button:hover {
+  background: #cfdad2;
+}
+.crew-asks [aria-pressed="true"] {
+  background: var(--mari) !important;
+}
 .people {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  padding-bottom: clamp(3rem, 8svh, 6rem);
+  gap: 1rem;
+}
+.people article {
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 6.4rem 1fr;
+  gap: 1.1rem;
+  align-items: center;
+  transition:
+    background 0.3s,
+    transform 0.5s var(--ease);
+}
+.people .on {
+  background: #ead8b9;
+  box-shadow: inset 0 0 0 2px #a37a35;
+  transform: translateY(-0.4rem);
 }
 .face {
-  aspect-ratio: 4/4.4;
+  aspect-ratio: 4/5;
   background: var(--paper-2);
-  border: 2px dashed #8aa197;
+  border: 2px dashed #7f978d;
   display: grid;
   place-content: center;
   text-align: center;
-  padding: 1.5rem;
-  margin-bottom: 1.2rem;
-  max-height: 46svh;
-  width: 100%;
+  padding: 0.5rem;
 }
 .face span {
-  max-width: 14ch;
+  font-size: 0.92rem;
+  line-height: 1.3;
   color: var(--ink-2);
 }
 .people h2 {
-  font-size: 1.8rem;
-  margin-bottom: 0.4rem;
+  font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.7rem);
+  margin-bottom: 0.3rem;
 }
-.people .quiet {
+.people p {
+  line-height: 1.42;
+}
+.crew-says {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  flex: 1;
+  min-height: 11rem;
+}
+.crew-note {
+  grid-column: 1 / span 2;
+  background: #ffe39b;
+  padding: 1.7rem 1.5rem 1.3rem;
+  align-self: start;
+  margin: -0.4rem 1rem 0;
+}
+[data-who="manager"] > .crew-says .crew-note {
+  grid-column: 2 / span 2;
+}
+[data-who="attorney"] > .crew-says .crew-note {
+  grid-column: 2 / span 2;
+}
+.crew-note .serif {
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.85rem);
+  line-height: 1.22;
+  max-width: 34ch;
+}
+.crew-note .quiet {
   margin-top: 0.6rem;
+  color: #4d4526;
 }
 
 /* Check my case */
@@ -990,9 +1070,6 @@ a[href^="tel:"] {
   .split-list {
     grid-template-columns: 1fr 1fr;
   }
-  .people {
-    grid-template-columns: 1fr;
-  }
   .picks {
     gap: 0.5rem;
   }
@@ -1098,5 +1175,64 @@ a[href^="tel:"] {
   }
   .check-foot {
     margin-top: 0.8rem;
+  }
+}
+
+@media (max-width: 61rem) {
+  .crew header {
+    grid-template-columns: 1fr;
+  }
+  .crew .people {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    order: 3;
+    margin-top: 0.7rem;
+  }
+  .crew .people article {
+    grid-template-columns: 4rem 1fr;
+    padding: 0.6rem 0.8rem;
+    gap: 0.9rem;
+  }
+  .people .on {
+    transform: none;
+  }
+  .people p {
+    font-size: 0.98rem;
+  }
+  .face span {
+    font-size: 0.75rem;
+  }
+  .face {
+    padding: 0.2rem;
+  }
+  .crew-says {
+    order: 2;
+    display: block;
+    flex: none;
+    min-height: 10.2rem;
+    background: #ffe39b;
+  }
+  .crew-note {
+    margin: 0;
+    padding: 1.1rem 1.2rem;
+  }
+  .crew-asks {
+    margin: 0.9rem 0 0.7rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+  .crew-asks button {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.97rem;
+    line-height: 1.25;
+    text-align: left;
+    min-height: 3.1rem;
+  }
+  /* A name on two lines needs the line through both. */
+  .fade-list .gone h2 {
+    background: none;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
   }
 }

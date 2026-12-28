@@ -171,13 +171,21 @@ test("pages know whether they are later or earlier in the menu", async ({ page }
   await visit(page, "trucks/");
   const turn = () => page.evaluate(() => document.documentElement.dataset.turn);
   await page.goto("/next/");
-  expect(await turn()).toBe("on");
+  await expect.poll(turn).toBe("on");
   await page.goto("/cases/");
-  expect(await turn()).toBe("back");
+  await expect.poll(turn).toBe("back");
   await page.goto("/people/");
-  expect(await turn()).toBe("on");
+  await expect.poll(turn).toBe("on");
   await page.goBack();
   await expect.poll(turn).toBe("back");
+});
+
+test("a worry is answered by the right person", async ({ page }) => {
+  await visit(page, "people/");
+  await page.getByRole("button", { name: "I got a letter with an offer" }).click();
+  await expect(page.locator(".crew-note")).toContainText("do not sign it");
+  await expect(page.locator('[data-who="attorney"].on')).toHaveCount(1);
+  await expect(page.locator(".people .on")).toHaveCount(1);
 });
 
 test("the menu opens, holds focus and closes with Escape", async ({ page, isMobile }) => {
