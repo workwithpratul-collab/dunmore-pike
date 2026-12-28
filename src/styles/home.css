@@ -957,3 +957,14 @@
     font-size: 1.4rem;
   }
 }
+
+.come {
+  display: inline-block;
+  animation: come 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}

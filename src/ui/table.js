@@ -97,15 +97,8 @@ function film(root) {
     steps.inert = p < 0.09;
     if (k !== now) {
       now = k;
-      line.textContent = k < 0 ? "First, a clean file." : STEPS[k].line;
-      line.getAnimations().forEach((a) => a.cancel());
-      line.animate(
-        [
-          { opacity: 0, transform: "translateY(0.5em)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" },
-      );
+      // A new element each time: it comes in by itself and is always painted.
+      line.replaceChildren(el("span", "come", k < 0 ? "First, a clean file." : STEPS[k].line));
       all("li", list).forEach((li, i) => {
         li.classList.toggle("done", i < k);
         li.classList.toggle("on", i === k);
