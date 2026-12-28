@@ -18,8 +18,11 @@ export function startMotion() {
 }
 /** @param {number|HTMLElement} to */
 export function travel(to, seconds = 1.1) {
-  if (lenis) lenis.scrollTo(to, { duration: seconds, force: true });
-  else if (typeof to === "number") scrollTo(0, to);
+  if (lenis) {
+    // The page may have grown since it was last measured.
+    lenis.resize();
+    lenis.scrollTo(to, { duration: seconds, force: true });
+  } else if (typeof to === "number") scrollTo(0, to);
   else to.scrollIntoView();
 }
 /** Holds the page still while something fills the screen. @param {boolean} held */
