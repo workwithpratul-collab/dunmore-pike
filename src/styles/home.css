@@ -100,7 +100,8 @@
 }
 .table-hint {
   position: absolute;
-  right: var(--gut);
+  /* On bare wood under the words, never over the papers */
+  left: var(--gut);
   bottom: 1.6rem;
   font-size: 0.97rem;
   opacity: 0;
