@@ -101,6 +101,26 @@ test("on a phone the film is one screen and moves by tapping", async ({ page, is
   expect(screens).toBeLessThan(11);
 });
 
+test("a tap on the phone film holds while the film is still loading", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "a wide screen scrolls the film");
+  await page.route("**/sort-t.mp4", async (r) => {
+    await new Promise((ok) => setTimeout(ok, 1500));
+    await r.continue();
+  });
+  await visit(page, "");
+  const order = page.locator("#order");
+  await order.scrollIntoViewIfNeeded();
+  const offer = order.getByRole("button", { name: "The offer" });
+  await offer.click();
+  await page.waitForTimeout(700);
+  await expect(offer).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(2500);
+  await expect(offer).toHaveAttribute("aria-pressed", "true");
+});
+
 test("each home section fits on one screen", async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 1366, height: 650 });
   await visit(page, "");

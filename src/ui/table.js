@@ -149,11 +149,13 @@ export function startOrder() {
     const b = el("button", "", q.tab);
     b.type = "button";
     b.addEventListener("click", async () => {
+      // The choice holds from the tap on, even while the film is still arriving.
       mark(i);
+      stop = q.to;
       if (!video.src) video.src = src;
       if (video.readyState < 1)
         await new Promise((ok) => video.addEventListener("loadedmetadata", ok, { once: true }));
-      stop = q.to;
+      if (stop !== q.to) return;
       video.currentTime = q.from * video.duration;
       b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
       if (still) video.currentTime = q.to * video.duration;
@@ -161,26 +163,26 @@ export function startOrder() {
     });
     tabs.append(b);
   });
+  const at = () => video.currentTime / (video.duration || Infinity);
   let watching = false;
   /** Runs while the film plays. The length may not be known yet when it starts. */
   const follow = () => {
     watching = !video.paused;
     if (!watching) return;
-    const t = video.currentTime / (video.duration || Infinity);
-    if (stop === Infinity) mark(stepAt(t));
-    else if (t >= stop && !video.seeking) video.pause();
+    if (stop === Infinity) mark(stepAt(at()));
+    else if (at() >= stop && !video.seeking) video.pause();
     requestAnimationFrame(follow);
   };
   video.addEventListener("play", () => watching || follow());
   line.textContent = "First, a clean file.";
-  let played = false;
+  // It waits while it is out of sight, and goes on from the same place.
   new IntersectionObserver(
     ([e]) => {
-      if (e.isIntersecting && !played && !still) {
-        played = true;
-        video.src = src;
+      if (!e.isIntersecting) video.pause();
+      else if (!still && !video.ended && at() < stop) {
+        if (!video.src) video.src = src;
         video.play().catch(() => {});
-      } else if (!e.isIntersecting) video.pause();
+      }
     },
     { threshold: 0.55 },
   ).observe(video);
