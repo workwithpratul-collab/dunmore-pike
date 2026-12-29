@@ -21,3 +21,4 @@
 - **"What happens next" is one screen.** Six steps on one side, the table on the other. Each step opens its own close-up out of a small box.
 - **On a phone the intake desk shows the list or one enquiry.** The phone's back button goes back to the list.
 - **The top bar drops the phone number first, then turns into a menu.** The main button never leaves the screen (tested from 820 to 1440 pixels).
+- **The phone film has its own camera.** It pulls back so the pile, the file and the keys all stay in the picture, and the cover arrives from the side.
