@@ -1,11 +1,10 @@
 // The last three seconds before the crash, under a finger. Drawn from the pictures of our own rebuild.
-import tallCams from "./cams.json";
-import wideCams from "./cams-wide.json";
+import tallCams from "../data/cams.json";
+import wideCams from "../data/cams-wide.json";
 
 const clamp = (/** @type {number} */ x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const $ = (/** @type {string} */ s) =>
   /** @type {HTMLElement} */ (document.querySelector(`[data-${s}]`));
-const root = document.documentElement;
 const N = 76;
 
 /** A film held as pictures. Loads widely spaced ones first. */
@@ -60,7 +59,7 @@ const FACTS = [
 ];
 
 /** @param {string} base @param {MediaQueryList} tall */
-export function crash(base, tall) {
+export function startStreet(base, tall) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const box = $("crash");
   const street = /** @type {HTMLCanvasElement} */ ($("street"));
@@ -254,13 +253,13 @@ export function crash(base, tall) {
     const go = (e.clientX - hand.x) / (Math.min(glass.w, 760) * 0.86);
     state.want = clamp(hand.from + go);
     state.touch = true;
-    if (Math.abs(go) > 0.06) root.classList.add("is-dragged");
+    if (Math.abs(go) > 0.06) box.classList.add("is-dragged");
   });
   for (const n of ["pointerup", "pointercancel"]) box.addEventListener(n, () => (hand = null));
   range.addEventListener("input", () => {
     state.want = Number(range.value) / 300;
     state.touch = true;
-    root.classList.add("is-dragged");
+    box.classList.add("is-dragged");
   });
 
   let then = 0;
@@ -280,7 +279,7 @@ export function crash(base, tall) {
     state.T += (goal - state.T) * (1 - Math.exp(-dt * 12));
     if (Math.abs(goal - state.T) < 0.0005) state.T = goal;
     range.value = String(Math.round(state.T * 300));
-    root.classList.toggle("is-crashed", state.T > 0.985);
+    box.classList.toggle("is-crashed", state.T > 0.985);
     clock();
     show();
     paint(clamp(state.wait * 1.4));

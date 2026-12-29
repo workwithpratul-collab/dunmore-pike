@@ -1,11 +1,8 @@
-// The table: it is dark, the phone lights up, morning comes, and then scrolling puts everything in order.
+// The table: it is dark, the phone lights up and morning comes. Then one tap puts everything in order.
 import { ROOT, shape, still } from "../config.js";
 import { STEPS } from "../data/words.js";
-import { all, clamp, el, need } from "./dom.js";
-import { Film, frames } from "./film.js";
-import { ScrollTrigger, travel } from "./motion.js";
+import { el, need } from "./dom.js";
 
-const FRAMES = 144;
 const page = document.documentElement;
 /** The step that is being talked about. @param {number} t */
 export const stepAt = (t) => {
@@ -19,10 +16,8 @@ export function startTable() {
   const s = shape();
   root.dataset.shape = s;
   dawn(root, s);
-  if (s === "d" && !still) film(root);
-  else root.classList.add("calm");
+  sort(root, s);
 }
-
 /** @param {HTMLElement} root @param {string} s */
 function dawn(root, s) {
   const video = /** @type {HTMLVideoElement} */ (need(".table-dawn", root));
@@ -57,126 +52,66 @@ function dawn(root, s) {
   setTimeout(finish, 9000);
 }
 
-/** @param {HTMLElement} root */
-function film(root) {
-  const canvas = /** @type {HTMLCanvasElement} */ (need(".table-film", root));
-  const roll = new Film(canvas, frames(`${ROOT}film/w/`, FRAMES), { x: 0.5, y: 0.88 });
-  const go = () => roll.load();
-  if (page.classList.contains("shown")) go();
-  else addEventListener("shown", go, { once: true });
-  const title = need(".table-title", root);
+/** One button, one film. It plays by itself and says what goes where. @param {HTMLElement} root @param {string} s */
+function sort(root, s) {
+  const video = /** @type {HTMLVideoElement} */ (need(".table-sort", root));
+  const go = need(".table-go", root);
   const line = need(".table-line", root);
-  const list = need(".table-tabs", root);
-  const steps = need(".table-steps", root);
-  // The film runs between these two points of the scroll. Both ways of moving it use them.
-  const A = 0.055;
-  const Z = 0.95;
-  const place = (/** @type {number} */ t) =>
-    root.offsetTop + (root.offsetHeight - innerHeight) * (A + t * (Z - A));
-  STEPS.forEach((q, i) => {
-    const li = el("li");
-    const b = el("button", "", q.tab);
-    b.type = "button";
-    b.addEventListener("click", () =>
-      travel(place(i === STEPS.length - 1 ? 1 : STEPS[i + 1].from - 0.012), 1.4),
-    );
-    li.append(b);
-    list.append(li);
-  });
-  let now = -2;
-  const show = (/** @type {number} */ p) => {
-    const out = clamp(p / 0.08);
-    title.style.opacity = String(1 - out * 1.15);
-    title.style.transform = `translateY(${-out * 7}vh)`;
-    title.inert = out > 0.6;
-    const t = clamp((p - A) / (Z - A));
-    canvas.style.opacity = p > 0.002 ? "1" : "0";
-    roll.go(t);
-    const k = stepAt(t);
-    root.classList.toggle("working", p > 0.09);
-    steps.inert = p < 0.09;
-    if (k !== now) {
-      now = k;
-      // A new element each time: it comes in by itself and is always painted.
-      line.replaceChildren(el("span", "come", k < 0 ? "First, a clean file." : STEPS[k].line));
-      all("li", list).forEach((li, i) => {
-        li.classList.toggle("done", i < k);
-        li.classList.toggle("on", i === k);
-        const b = need("button", li);
-        if (i === k) b.setAttribute("aria-current", "step");
-        else b.removeAttribute("aria-current");
-      });
-    }
+  const title = need(".table-title", root);
+  let said = "";
+  const say = (/** @type {string} */ t) => {
+    if (t === said) return;
+    said = t;
+    line.replaceChildren(t ? el("span", "come", t) : "");
   };
-  ScrollTrigger.create({
-    trigger: root,
-    start: "top top",
-    end: "bottom bottom",
-    scrub: true,
-    onUpdate: (q) => show(q.progress),
-  });
-  show(0);
-  need(".table-skip", root).addEventListener("click", (e) => {
-    e.preventDefault();
-    travel(need("#closer"));
-  });
-}
-
-/** On a phone the same film plays by itself once, and each part can be tapped. */
-export function startOrder() {
-  const root = need("#order");
-  if (shape() === "d" && !still) return root.remove();
-  const video = /** @type {HTMLVideoElement} */ (need("video", root));
-  const line = need(".order-line", root);
-  const tabs = need(".order-tabs", root);
-  const src = `${ROOT}film/sort-${shape()}.mp4`;
-  let stop = Infinity;
-  /** @param {number} k */
-  const mark = (k) => {
-    if (tabs.dataset.on === String(k)) return;
-    tabs.dataset.on = String(k);
-    line.textContent = STEPS[k]?.line ?? "First, a clean file.";
-    all("button", tabs).forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
+  const end = () => {
+    root.classList.remove("sorting");
+    root.classList.add("sorted");
+    say(STEPS[STEPS.length - 1].line);
+    go.textContent = "Start again";
   };
-  STEPS.forEach((q, i) => {
-    const b = el("button", "", q.tab);
-    b.type = "button";
-    b.addEventListener("click", async () => {
-      // The choice holds from the tap on, even while the film is still arriving.
-      mark(i);
-      stop = q.to;
-      if (!video.src) video.src = src;
-      if (video.readyState < 1)
-        await new Promise((ok) => video.addEventListener("loadedmetadata", ok, { once: true }));
-      if (stop !== q.to) return;
-      video.currentTime = q.from * video.duration;
-      b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-      if (still) video.currentTime = q.to * video.duration;
-      else video.play().catch(() => {});
-    });
-    tabs.append(b);
-  });
-  const at = () => video.currentTime / (video.duration || Infinity);
-  let watching = false;
-  /** Runs while the film plays. The length may not be known yet when it starts. */
+  const back = () => {
+    root.classList.remove("sorting", "sorted");
+    title.inert = false;
+    say("");
+    go.textContent = "Put it in order";
+  };
   const follow = () => {
-    watching = !video.paused;
-    if (!watching) return;
-    if (stop === Infinity) mark(stepAt(at()));
-    else if (at() >= stop && !video.seeking) video.pause();
+    if (!root.classList.contains("sorting")) return;
+    const k = stepAt(video.currentTime / (video.duration || Infinity));
+    say(k < 0 ? "First, a clean file." : STEPS[k].line);
     requestAnimationFrame(follow);
   };
-  video.addEventListener("play", () => watching || follow());
-  line.textContent = "First, a clean file.";
-  // It waits while it is out of sight, and goes on from the same place.
-  new IntersectionObserver(
-    ([e]) => {
-      if (!e.isIntersecting) video.pause();
-      else if (!still && !video.ended && at() < stop) {
-        if (!video.src) video.src = src;
-        video.play().catch(() => {});
-      }
-    },
-    { threshold: 0.55 },
-  ).observe(video);
+  video.addEventListener("ended", end);
+  const load = () => {
+    if (!video.src) video.src = `${ROOT}film/sort-${s}.mp4`;
+  };
+  // It is fetched once the opening is over, so the tap is answered at once.
+  const early = () => {
+    video.preload = "auto";
+    load();
+  };
+  if (page.classList.contains("shown")) setTimeout(early, 600);
+  else addEventListener("shown", early, { once: true });
+  go.addEventListener("click", async () => {
+    if (root.classList.contains("sorting")) return;
+    if (root.classList.contains("sorted")) return back();
+    load();
+    title.inert = true;
+    video.playbackRate = s === "d" ? 0.72 : 0.85;
+    if (still) {
+      if (video.readyState < 1)
+        await new Promise((ok) => video.addEventListener("loadedmetadata", ok, { once: true }));
+      video.currentTime = video.duration - 0.05;
+      return end();
+    }
+    video.currentTime = 0;
+    root.classList.add("sorting");
+    try {
+      await video.play();
+      follow();
+    } catch {
+      end();
+    }
+  });
 }

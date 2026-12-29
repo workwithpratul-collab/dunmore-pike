@@ -59,90 +59,65 @@ test("scrolling during the morning skips it", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/shown/, { timeout: 1500 });
 });
 
-test("the table is put in order by scrolling, and each step can be picked", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, "a phone has its own short film");
+test("one tap puts the table in order, and another brings it back", async ({ page }) => {
   await visit(page, "");
-  await page.waitForTimeout(800);
-  await page.evaluate(() => {
-    const t = /** @type {HTMLElement} */ (document.querySelector("#table"));
-    scrollTo(0, (t.offsetHeight - innerHeight) * 0.94);
-  });
-  await expect(page.locator(".table-line")).toContainText("one file");
-  await page.locator(".table-tabs").getByRole("button", { name: "The offer" }).click();
-  await expect(page.locator(".table-line")).toContainText("Do not sign it yet", { timeout: 6000 });
+  await page.getByRole("button", { name: "Put it in order" }).click();
+  await expect(page.locator(".table-line")).toContainText("one file", { timeout: 25000 });
+  await page.getByRole("button", { name: "Start again" }).click();
+  await expect(page.locator("h1")).toBeVisible();
 });
 
-test("on a phone the film is one screen and moves by tapping", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "a wide screen scrolls the film");
+test("scrolling only scrolls: nothing holds the page", async ({ page }) => {
   await visit(page, "");
-  const order = page.locator("#order");
-  await order.scrollIntoViewIfNeeded();
-  await order.getByRole("button", { name: "The offer" }).click();
-  await expect(order.getByRole("button", { name: "The offer" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(order.locator(".order-line")).toContainText("Do not sign");
-  // It plays that part and stops there.
-  const film = order.locator("video");
-  const at = () =>
-    film.evaluate((v) =>
-      /** @type {HTMLVideoElement} */ (v).paused
-        ? /** @type {HTMLVideoElement} */ (v).currentTime /
-          /** @type {HTMLVideoElement} */ (v).duration
-        : 0,
-    );
-  await expect.poll(at, { timeout: 8000 }).toBeGreaterThan(0.6);
-  expect(await at()).toBeLessThan(0.75);
+  await page.waitForTimeout(900);
+  expect(
+    await page.locator("#table").evaluate((n) => n.getBoundingClientRect().height / innerHeight),
+  ).toBeLessThan(1.1);
   const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
-  expect(screens).toBeLessThan(11);
-});
-
-test("a tap on the phone film holds while the film is still loading", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, "a wide screen scrolls the film");
-  await page.route("**/sort-t.mp4", async (r) => {
-    await new Promise((ok) => setTimeout(ok, 1500));
-    await r.continue();
-  });
-  await visit(page, "");
-  const order = page.locator("#order");
-  await order.scrollIntoViewIfNeeded();
-  const offer = order.getByRole("button", { name: "The offer" });
-  await offer.click();
-  await page.waitForTimeout(700);
-  await expect(offer).toHaveAttribute("aria-pressed", "true");
-  await page.waitForTimeout(2500);
-  await expect(offer).toHaveAttribute("aria-pressed", "true");
+  expect(screens).toBeLessThan(10);
 });
 
 test("each home section fits on one screen", async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 1366, height: 650 });
   await visit(page, "");
   await page.waitForTimeout(900);
-  for (const s of ["#closer", "#letter", "#hundred", "#ask"]) {
+  for (const s of ["#crash", "#room", "#letter", "#hundred", "#ask"]) {
     const h = await page.locator(s).evaluate((n) => n.getBoundingClientRect().height / innerHeight);
     expect(h, s).toBeLessThan(1.16);
   }
 });
 
-test("a photo is chosen by name and by arrow key", async ({ page }) => {
+test("the case file opens, and every page can be picked up", async ({ page }) => {
   await visit(page, "");
-  await page.locator("#closer").scrollIntoViewIfNeeded();
-  await page.locator("#closer").getByRole("button", { name: "The bills" }).click();
-  await expect(page.locator("#piece-bill")).toContainText("line by line");
-  await page.keyboard.press("ArrowDown");
-  await expect(
-    page.locator("#closer").getByRole("button", { name: "Your pay slip" }),
-  ).toBeFocused();
-  await expect(
-    page.locator("#closer").getByRole("button", { name: "Your pay slip" }),
-  ).toHaveAttribute("aria-expanded", "true");
+  const room = page.locator("#room");
+  await room.evaluate((n) => n.scrollIntoView());
+  await expect(room).toHaveClass(/is-ready/, { timeout: 20000 });
+  await room.locator("[data-open]").click();
+  await expect(room).toHaveClass(/is-case/, { timeout: 30000 });
+  for (const name of ["Photos", "Crash report", "Hospital bill"]) {
+    await room.getByRole("button", { name, exact: true }).click();
+    await room.evaluate((n) => n.scrollIntoView());
+    await expect(room.locator("[data-img]")).toBeInViewport({ ratio: 0.99 });
+  }
+  await room.getByRole("button", { name: "Close the file" }).click();
+  await expect(room.locator("h2").first()).toBeVisible();
+});
+
+test("the last three seconds move under a finger", async ({ page }) => {
+  await visit(page, "");
+  const crash = page.locator("#crash");
+  await crash.evaluate((n) => n.scrollIntoView());
+  await page.waitForTimeout(700);
+  const box = await crash.boundingBox();
+  if (!box) throw new Error("no street");
+  const y = box.y + box.height * 0.55;
+  for (let k = 0; k < 3; k++) {
+    await page.mouse.move(box.x + 14, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width - 20, y, { steps: 12 });
+    await page.mouse.up();
+  }
+  await expect(page.locator("[data-count]")).toHaveText("0.0", { timeout: 20000 });
 });
 
 test("the letter opens a line at a time", async ({ page }) => {

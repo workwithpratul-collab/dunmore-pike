@@ -1,80 +1,9 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-}
-html {
-  background: #060606;
-  -webkit-text-size-adjust: 100%;
-}
-body {
-  color: #f4efe4;
-  font-family: "Public Sans Variable", Arial, sans-serif;
-  background: #060606;
-  overflow-x: clip;
-  -webkit-tap-highlight-color: transparent;
-}
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-}
-:focus-visible {
-  outline: 2px solid #f0b429;
-  outline-offset: 3px;
-}
-h1,
-h2,
-.mark,
-.fact strong,
-.count,
-.end p {
+/* Two scenes: the crash under your finger, and the office at dusk. */
+
+.crash .fact strong,
+.crash .count {
   font-family: "Brygada 1918 Variable", Georgia, serif;
   font-weight: 500;
-}
-
-.top {
-  position: absolute;
-  z-index: 5;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  padding: calc(env(safe-area-inset-top) + 0.9rem) 1.25rem 0.9rem;
-  opacity: 0;
-  transition: opacity 0.9s;
-  background: linear-gradient(#060606c4, #06060600);
-}
-.is-ready .top {
-  opacity: 1;
-}
-.top a {
-  color: inherit;
-  text-decoration: none;
-}
-.mark {
-  font-size: 1.28rem;
-  font-weight: 600;
-  margin-right: auto;
-}
-.top nav {
-  display: none;
-  gap: 1.9rem;
-  font-size: 0.98rem;
-}
-.top nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-  text-decoration-thickness: 1px;
-}
-.call {
-  font-weight: 600;
-  font-size: 0.98rem;
-  min-height: 2.75rem;
-  display: grid;
-  align-items: center;
 }
 
 .room,
@@ -103,9 +32,7 @@ h2,
   pointer-events: none;
   background: linear-gradient(0deg, #060606 38%, #060606cc 58%, #06060600);
 }
-
-/* the words come up once the lamps are on */
-.words {
+.room .words {
   position: absolute;
   z-index: 2;
   left: 1.25rem;
@@ -115,46 +42,15 @@ h2,
     opacity 0.35s,
     visibility 0s 0.35s;
 }
-h1 {
-  font-size: clamp(2.35rem, 10.6vw, 5.6rem);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-h1 span {
-  display: block;
-}
-.words p {
+.room .words p {
   margin-top: 0.85rem;
   font-size: 1.02rem;
   line-height: 1.45;
   color: #ddd6c8;
   max-width: 24rem;
 }
-.act {
-  margin-top: 1.15rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.3rem;
-  align-items: center;
-}
-.ask {
-  white-space: nowrap;
-  color: #17110a;
-  background: #f0b429;
-  text-decoration: none;
-  font-weight: 650;
-  font-size: 1rem;
-  padding: 0.8rem 1.15rem;
-  min-height: 2.9rem;
-  border-radius: 0.25rem;
-  transition: background 0.2s;
-}
-.ask:hover,
-.ask:active {
-  background: #ffd067;
-}
-.open,
-.shut {
+.room .open,
+.room .shut {
   min-height: 2.75rem;
   font-weight: 600;
   text-decoration: underline;
@@ -163,30 +59,30 @@ h1 span {
   text-underline-offset: 0.4em;
   white-space: nowrap;
 }
-.words > * {
+.room .words > * {
   opacity: 0;
   transform: translateY(16px);
 }
-.is-ready .words > * {
+.room.is-ready .words > * {
   opacity: 1;
   transform: none;
   transition:
     opacity 0.8s,
     transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.is-ready .words > :nth-child(2) {
+.room.is-ready .words > :nth-child(2) {
   transition-delay: 0.12s;
 }
-.is-ready .words > :nth-child(3) {
+.room.is-ready .words > :nth-child(3) {
   transition-delay: 0.24s;
 }
-.is-opening .words,
-.is-case .words {
+.room.is-opening .words,
+.room.is-case .words {
   opacity: 0;
   visibility: hidden;
 }
 
-.folder {
+.room .folder {
   position: absolute;
   z-index: 1;
   left: var(--x, 0);
@@ -196,11 +92,10 @@ h1 span {
   margin: -2.8rem 0 0 -3.75rem;
   display: none;
 }
-.is-ready:not(.is-opening, .is-case) .folder {
+.room.is-ready:not(.is-opening, .is-case) .folder {
   display: block;
 }
-/* one warm ring on the folder, so it is plain that it opens */
-.folder::before {
+.room .folder::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -220,7 +115,7 @@ h1 span {
   }
 }
 
-.case {
+.room .case {
   position: absolute;
   z-index: 3;
   left: 1.25rem;
@@ -234,7 +129,7 @@ h1 span {
     transform 0.3s,
     visibility 0s 0.3s;
 }
-.is-case .case {
+.room.is-case .case {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -242,13 +137,13 @@ h1 span {
     opacity 0.6s,
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.case h2,
-.head h2 {
+.room .case h2,
+.crash .street-head h2 {
   font-size: clamp(2.2rem, 9.4vw, 4.2rem);
   line-height: 0.98;
   letter-spacing: -0.026em;
 }
-.case p {
+.room .case p {
   margin-top: 0.6rem;
   font-size: 1.02rem;
   line-height: 1.45;
@@ -256,12 +151,12 @@ h1 span {
   max-width: 26rem;
   color: #ddd6c8;
 }
-.pages {
+.room .pages {
   display: flex;
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
-.pages button {
+.room .pages button {
   flex: 1;
   min-height: 2.9rem;
   font-weight: 600;
@@ -273,15 +168,13 @@ h1 span {
   padding: 0 0.6rem;
   transition: background 0.2s;
 }
-.pages button[aria-pressed="true"] {
+.room .pages button[aria-pressed="true"] {
   background: #f0b429;
 }
-.shut {
+.room .shut {
   margin-top: 0.45rem;
 }
-
-/* the page you picked up, lit from above like the rest of the table */
-.held {
+.room .held {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   position: absolute;
   z-index: 3;
@@ -294,10 +187,10 @@ h1 span {
   place-items: center;
   pointer-events: none;
 }
-.held[hidden] {
+.room .held[hidden] {
   display: none;
 }
-.held img {
+.room .held img {
   max-width: calc(100% - 2.2rem);
   max-height: 100%;
   object-fit: contain;
@@ -308,14 +201,12 @@ h1 span {
   pointer-events: auto;
   filter: sepia(0.16) brightness(0.96);
 }
-.is-held .room video {
+.room.is-held video {
   filter: brightness(0.42);
 }
 .room video {
   transition: filter 0.4s;
 }
-
-/* ---------- the crash, rebuilt */
 .crash {
   touch-action: pan-y;
   user-select: none;
@@ -339,10 +230,10 @@ h1 span {
     linear-gradient(#060606e8, #060606a0 22%, #06060600 40%),
     linear-gradient(0deg, #060606f2, #060606a0 13%, #06060600 27%);
 }
-.lines {
+.crash .lines {
   pointer-events: none;
 }
-.head {
+.crash .street-head {
   position: absolute;
   z-index: 2;
   top: 1.7rem;
@@ -350,10 +241,10 @@ h1 span {
   right: 1.25rem;
   pointer-events: none;
 }
-.fact {
+.crash .fact {
   margin-top: 0.7rem;
 }
-.fact div {
+.crash .fact div {
   animation: arrive 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes arrive {
@@ -362,19 +253,19 @@ h1 span {
     transform: translateY(8px);
   }
 }
-.fact strong {
+.crash .fact strong {
   display: block;
   font-size: 1.42rem;
   line-height: 1.15;
 }
-.fact span {
+.crash .fact span {
   display: block;
   margin-top: 0.25rem;
   font-size: 0.98rem;
   line-height: 1.4;
   color: #f3c869;
 }
-.clock {
+.crash .clock {
   position: absolute;
   z-index: 2;
   left: 1.25rem;
@@ -384,19 +275,19 @@ h1 span {
   grid-template-columns: 6.4rem 1fr;
   align-items: end;
 }
-.count {
+.crash .count {
   font-size: 3.3rem;
   line-height: 0.8;
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: -0.03em;
 }
-.count::after {
+.crash .count::after {
   content: " s";
   font-size: 0.4em;
   letter-spacing: 0;
   color: #cfc8ba;
 }
-.tape {
+.crash .tape {
   position: relative;
   height: 2.6rem;
   overflow: hidden;
@@ -404,7 +295,7 @@ h1 span {
   mask-image: linear-gradient(90deg, transparent, #000 20% 80%, transparent);
   transition: opacity 0.4s;
 }
-.tape::after {
+.crash .tape::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -414,7 +305,7 @@ h1 span {
   margin-left: -1px;
   background: #f0b429;
 }
-.tape svg {
+.crash .tape svg {
   position: absolute;
   left: 50%;
   top: 0;
@@ -422,14 +313,14 @@ h1 span {
   overflow: visible;
   will-change: transform;
 }
-.tape line {
+.crash .tape line {
   stroke: #ffffff80;
   stroke-width: 1;
 }
-.tape line.big {
+.crash .tape line.big {
   stroke: #fff;
 }
-.tape text {
+.crash .tape text {
   fill: #ddd6c8;
   font:
     500 11px "Public Sans Variable",
@@ -437,7 +328,7 @@ h1 span {
     sans-serif;
   text-anchor: middle;
 }
-.clock input {
+.crash .clock input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -445,20 +336,20 @@ h1 span {
   opacity: 0;
   pointer-events: none;
 }
-.clock:has(:focus-visible) {
+.crash .clock:has(:focus-visible) {
   outline: 2px solid #f0b429;
   outline-offset: -4px;
 }
-.drag {
+.crash .drag {
   grid-column: 1 / -1;
   margin-top: 0.75rem;
   font-size: 0.95rem;
   transition: opacity 0.4s;
 }
-.is-dragged .drag {
+.crash.is-dragged .drag {
   opacity: 0;
 }
-.then {
+.crash .then {
   position: absolute;
   right: 1.25rem;
   bottom: 0;
@@ -470,7 +361,7 @@ h1 span {
     transform 0.4s,
     visibility 0s 0.4s;
 }
-.is-crashed .then {
+.crash.is-crashed .then {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -478,51 +369,13 @@ h1 span {
     opacity 0.5s,
     transform 0.5s;
 }
-.is-crashed .tape {
+.crash.is-crashed .tape {
   opacity: 0;
 }
 
-.end {
-  min-height: 60vh;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1.2rem;
-  padding: 3.5rem 1.25rem;
-  text-align: center;
-}
-.end p {
-  font-size: 1.7rem;
-  line-height: 1.15;
-  max-width: 16em;
-  text-wrap: balance;
-}
-.end button {
-  font-weight: 600;
-  color: #f0b429;
-  border: 1px solid #f0b42980;
-  border-radius: 0.25rem;
-  padding: 0.8rem 1.2rem;
-}
-.end small {
-  font-size: 0.88rem;
-  color: #bdb6a8;
-  max-width: 32em;
-  line-height: 1.5;
-}
-.end a {
-  color: inherit;
-}
-
 @media (min-width: 56rem) and (min-aspect-ratio: 1/1) {
-  .top {
-    padding-inline: clamp(1.5rem, 3.4vw, 4rem);
-  }
-  .top nav {
-    display: flex;
-  }
-  .words,
-  .case {
+  .room .words,
+  .room .case {
     left: clamp(1.5rem, 3.4vw, 4rem);
     right: auto;
     bottom: clamp(1.8rem, 5vh, 3.4rem);
@@ -534,48 +387,44 @@ h1 span {
     height: 58%;
     background: linear-gradient(0deg, #060606 14%, #060606b0 46%, #06060600);
   }
-  h1 {
-    font-size: clamp(3.2rem, 5.1vw, 6rem);
-  }
-  .words p {
+  .room .words p {
     font-size: 1.12rem;
     max-width: 30rem;
   }
-  /* the open file lies on the right, its words on the left */
-  .case {
+  .room .case {
     width: min(27rem, 34vw);
     bottom: auto;
     top: 50%;
     translate: 0 -46%;
   }
-  .is-case .room::after {
+  .room.is-case::after {
     height: 100%;
     background: linear-gradient(90deg, #060606e6, #06060690 32%, #06060600 52%);
   }
-  .case p {
+  .room .case p {
     font-size: 1.12rem;
   }
-  .pages {
+  .room .pages {
     flex-direction: column;
     align-items: stretch;
     width: 14rem;
   }
-  .pages button {
+  .room .pages button {
     min-height: 3rem;
     text-align: left;
     padding-inline: 1rem;
     flex: none;
   }
-  .held {
+  .room .held {
     left: 40%;
     right: 2rem;
     top: 5.5rem;
     bottom: 2rem;
   }
-  .pages button:hover {
+  .room .pages button:hover {
     background: #ffe2a0;
   }
-  .head {
+  .crash .street-head {
     top: clamp(2rem, 6vh, 4rem);
     left: clamp(1.5rem, 3.4vw, 4rem);
     right: auto;
@@ -586,55 +435,109 @@ h1 span {
       linear-gradient(90deg, #060606e0, #06060680 28%, #06060600 48%),
       linear-gradient(0deg, #060606d8, #06060600 24%);
   }
-  .fact {
+  .crash .fact {
     margin-top: 1.3rem;
   }
-  .fact strong {
+  .crash .fact strong {
     font-size: 1.9rem;
   }
-  .fact span {
+  .crash .fact span {
     font-size: 1.08rem;
     margin-top: 0.4rem;
   }
-  .clock {
+  .crash .clock {
     left: clamp(1.5rem, 3.4vw, 4rem);
     right: auto;
     width: 34rem;
     bottom: clamp(1.8rem, 5vh, 3.4rem);
     grid-template-columns: 9rem 1fr;
   }
-  .count {
+  .crash .count {
     font-size: 4.6rem;
   }
-  .then {
+  .crash .then {
     right: auto;
     left: 10rem;
   }
 }
-/* a very short window: the words need the room more than the table does */
-@media (max-height: 36rem) and (min-aspect-ratio: 1/1) {
-  h1 {
-    font-size: 2.9rem;
+@media (min-width: 56rem) and (min-aspect-ratio: 1/1) {
+  .room .case p {
+    margin-top: 1rem;
+  }
+  .crash .clock {
+    width: min(34rem, 36vw);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0.01s !important;
-    transition-delay: 0s !important;
+.crash,
+.room {
+  color: #f4efe4;
+  border-top: 0;
+}
+.room h2,
+.crash h2 {
+  font-size: clamp(2.2rem, 9.4vw, 4.2rem);
+  line-height: 0.98;
+}
+.room h2 span {
+  display: block;
+}
+.room .words .button {
+  margin-top: 1.15rem;
+}
+.room .words > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.room.is-ready .words > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s,
+    transform 0.9s var(--ease);
+}
+.crash .fact strong,
+.crash .count {
+  font-family: "Brygada 1918 Variable", Georgia, serif;
+  font-weight: 500;
+}
+/* On a phone the bar with Call and Check my case lies over the bottom edge. */
+@media (max-width: 47rem) {
+  .room .words,
+  .room .case,
+  .crash .clock {
+    bottom: calc(5.2rem + env(safe-area-inset-bottom));
+  }
+  .room::after {
+    height: 62%;
+  }
+  .room video {
+    object-position: 50% 78%;
+  }
+  .room .held {
+    bottom: 21rem;
+    top: 1.4rem;
+  }
+  .crash .then {
+    display: none;
   }
 }
 @media (min-width: 56rem) and (min-aspect-ratio: 1/1) {
-  .top {
-    padding-bottom: 3.4rem;
-    background: linear-gradient(#060606f2, #060606b0 45%, #06060600);
+  .room .words,
+  .room .case {
+    text-align: left;
   }
-  .case p {
-    margin-top: 1rem;
+  .room h2,
+  .crash h2 {
+    font-size: clamp(2.9rem, 4.4vw, 5rem);
   }
-  .clock {
-    width: min(34rem, 36vw);
+}
+
+@media (max-width: 47rem) {
+  .room .case h2 {
+    font-size: 1.95rem;
+    white-space: nowrap;
+  }
+  .room .held {
+    bottom: 19.6rem;
   }
 }
