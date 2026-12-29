@@ -397,7 +397,7 @@ i.you {
 /* What happens next: the steps on one side, the table on the other */
 .path {
   display: grid;
-  grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.42fr);
   gap: clamp(0.8rem, 3svh, 2rem) clamp(2rem, 5vw, 5.5rem);
   min-height: calc(100svh - var(--top));
   padding-block: clamp(1.4rem, 4.5svh, 3.6rem);
@@ -411,6 +411,9 @@ i.you {
 .path-view {
   grid-column: 2;
   grid-row: 1/3;
+  /* The whole photo, whatever the window: nothing on the table is cut off. */
+  aspect-ratio: 4/3;
+  align-self: center;
   position: relative;
   overflow: clip;
   border-radius: 0.2rem 1.1rem 0.2rem 0.2rem;
@@ -1386,6 +1389,8 @@ a[href^="tel:"] {
     font-size: min(1.02rem, 4.1vw);
   }
   .path-view {
+    aspect-ratio: auto;
+    align-self: stretch;
     flex: 1;
     min-height: 5rem;
   }
@@ -1557,5 +1562,24 @@ a[href^="tel:"] {
   }
   .fade-list li {
     min-height: 6rem;
+  }
+}
+.path-list .when {
+  max-width: none;
+}
+.path h1 {
+  white-space: nowrap;
+}
+@media (min-width: 61.01rem) {
+  .path h1 {
+    font-size: clamp(2.2rem, min(3.35vw, 8svh), 3.6rem);
+  }
+}
+@media (max-width: 61rem) and (orientation: landscape) {
+  .path h1 {
+    font-size: 4.2vw;
+  }
+  .path-view {
+    align-self: start;
   }
 }
