@@ -3,64 +3,85 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#05070b" />
+    <meta name="theme-color" content="#060606" />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="../logo.svg" type="image/svg+xml" />
     <title>First look: Dunmore Pike</title>
-    <meta name="description" content="The first two screens of the new Dunmore Pike site." />
+    <meta name="description" content="The new opening of the Dunmore Pike site." />
     <script type="module" src="../src/look/look.js"></script>
   </head>
   <body>
+    <p class="soon">
+      The desktop version is still rendering. Please open this link on your phone for now.
+    </p>
+    <header class="top">
+      <a class="mark" href="../">Dunmore Pike</a>
+      <nav aria-label="Main">
+        <a href="../cases/">What we handle</a>
+        <a href="../trucks/">Truck crashes</a>
+        <a href="../fees/">Fees</a>
+        <a href="../people/">People</a>
+      </nav>
+      <a class="call" href="tel:+12105550138">(210) 555-0138</a>
+    </header>
     <main>
-      <div class="track" data-track>
-        <div class="stage" data-stage>
-          <canvas class="glass" aria-hidden="true" data-glass></canvas>
-          <canvas class="lines" aria-hidden="true" data-lines></canvas>
-          <p class="mark" data-mark>Dunmore Pike</p>
-
-          <section class="one" data-one>
-            <div class="under-blade">
-              <h1>We rebuild the two seconds that decide your case.</h1>
-              <p>Car and truck crash lawyers in San Antonio</p>
-            </div>
-            <p class="hint" data-hint>
-              <svg viewBox="0 0 150 46" aria-hidden="true">
-                <path d="M6 34C22 6 40 6 52 23S84 44 98 20 128 4 144 24" />
-              </svg>
-              <span>Wipe the glass</span>
-            </p>
-            <div class="low" data-low>
-              <p class="on">Scroll to step out</p>
-              <a class="ask" href="../check/">Check my case</a>
-            </div>
-          </section>
-
-          <section class="two" data-two aria-labelledby="two-h">
-            <h2 id="two-h" class="sr">The last three seconds before the crash</h2>
-            <div class="fact" aria-live="polite" data-fact></div>
-            <div class="clock">
-              <p class="count" data-count aria-hidden="true">3.0</p>
-              <div class="tape" data-tape aria-hidden="true"></div>
-              <input
-                type="range"
-                min="0"
-                max="300"
-                value="0"
-                step="5"
-                aria-label="Move through the last three seconds"
-                data-range
-              />
-              <p class="drag" data-drag>Drag across the screen to move time</p>
-              <a class="ask then" href="../check/">Check my case</a>
-            </div>
-          </section>
+      <section class="room" data-room aria-labelledby="h">
+        <video data-film muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+        <div class="words" data-words>
+          <h1 id="h">They have lawyers. <span>Now you do too.</span></h1>
+          <p>Injury lawyers in San Antonio. You owe no fee unless we win you money.</p>
+          <div class="act">
+            <a class="ask" href="../check/">Check my case</a>
+            <button class="open" type="button" data-open>Open the case file</button>
+          </div>
         </div>
-      </div>
+        <button class="folder" type="button" data-folder tabindex="-1" aria-hidden="true"></button>
+
+        <div class="case" data-case inert>
+          <h2>One crash, on paper.</h2>
+          <p data-say aria-live="polite">Tap a page to pick it up.</p>
+          <div class="pages">
+            <button type="button" data-paper="p1">Photos</button>
+            <button type="button" data-paper="report">Crash report</button>
+            <button type="button" data-paper="bill">Hospital bill</button>
+          </div>
+          <button class="shut" type="button" data-shut>Close the file</button>
+        </div>
+        <figure class="held" data-held hidden>
+          <img alt="" data-img />
+        </figure>
+      </section>
+
+      <section class="crash" data-crash aria-labelledby="c">
+        <canvas data-street aria-hidden="true"></canvas>
+        <canvas class="lines" data-lines aria-hidden="true"></canvas>
+        <div class="head">
+          <h2 id="c">Then we rebuild it.</h2>
+          <div class="fact" aria-live="polite" data-fact></div>
+        </div>
+        <div class="clock">
+          <p class="count" data-count aria-hidden="true">3.0</p>
+          <div class="tape" data-tape aria-hidden="true"></div>
+          <input
+            type="range"
+            min="0"
+            max="300"
+            value="0"
+            step="5"
+            aria-label="Move through the last three seconds"
+            data-range
+          />
+          <p class="drag">Drag across the street to move time</p>
+          <a class="ask then" href="../check/">Check my case</a>
+        </div>
+      </section>
+
       <section class="end">
         <p>First look ends here. The rest of the site gets built this way.</p>
         <button type="button" data-again>Back to the start</button>
         <small>
-          Car model based on “Car Concept” by Khronos Group and Darmstadt Graphics Group,
+          Every case detail here is made up. Car model based on “Car Concept” by Khronos Group and
+          Darmstadt Graphics Group,
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed.
         </small>
       </section>

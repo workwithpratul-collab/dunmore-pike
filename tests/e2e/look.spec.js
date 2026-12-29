@@ -1,30 +1,38 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("first look", () => {
+  test.skip(
+    ({ viewport }) => (viewport?.width ?? 0) > (viewport?.height ?? 0),
+    "the desktop films are still rendering",
+  );
   test.setTimeout(90000);
-  test("the words wait for the wiper, and time moves under a finger", async ({ page }) => {
+  test("the office, the case file and the crash all answer", async ({ page }) => {
     /** @type {string[]} */
     const wrong = [];
     page.on("pageerror", (e) => wrong.push(e.message));
     await page.goto("/first-look/");
-    const has3d = await page.evaluate(() =>
-      Boolean(document.createElement("canvas").getContext("webgl2")),
-    );
-    test.skip(!has3d, "no WebGL 2 on this machine: the still version is shown");
     const html = page.locator("html");
-    await expect(html).not.toHaveClass(/is-read/);
-    await expect(html).toHaveClass(/is-read/, { timeout: 45000 });
-    await expect(page.locator(".low .ask")).toBeInViewport({ ratio: 1 });
-    await page.evaluate(() => scrollTo(0, innerHeight * 1.8));
-    await expect(html).toHaveClass(/is-two/, { timeout: 20000 });
-    await expect(page.locator("[data-fact] strong")).toHaveText("Your light is green.");
-    const box = await page.locator("[data-stage]").boundingBox();
-    if (!box) throw new Error("no stage");
-    const y = box.y + box.height * 0.5;
-    for (let k = 0; k < 2; k++) {
-      await page.mouse.move(box.x + 12, y);
+    await expect(html).toHaveClass(/is-ready/, { timeout: 20000 });
+    await expect(page.locator(".words .ask")).toBeInViewport({ ratio: 1 });
+    await page.locator("[data-open]").click();
+    await expect(html).toHaveClass(/is-case/, { timeout: 30000 });
+    for (const name of ["Photos", "Crash report", "Hospital bill"]) {
+      await page.getByRole("button", { name, exact: true }).click();
+      await expect(page.locator("[data-img]")).toBeInViewport({ ratio: 0.99 });
+    }
+    await page.getByRole("button", { name: "Close the file" }).click();
+    await expect(page.locator("h1")).toBeVisible();
+
+    const crash = page.locator("[data-crash]");
+    await crash.scrollIntoViewIfNeeded();
+    await crash.evaluate((n) => n.scrollIntoView());
+    const box = await crash.boundingBox();
+    if (!box) throw new Error("no street");
+    const y = box.y + box.height * 0.55;
+    for (let k = 0; k < 3; k++) {
+      await page.mouse.move(box.x + 14, y);
       await page.mouse.down();
-      await page.mouse.move(box.x + box.width - 8, y, { steps: 12 });
+      await page.mouse.move(box.x + box.width - 10, y, { steps: 12 });
       await page.mouse.up();
     }
     await expect(page.locator("[data-count]")).toHaveText("0.0", { timeout: 20000 });
