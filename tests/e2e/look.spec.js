@@ -18,6 +18,8 @@ test.describe("first look", () => {
     await expect(html).toHaveClass(/is-case/, { timeout: 30000 });
     for (const name of ["Photos", "Crash report", "Hospital bill"]) {
       await page.getByRole("button", { name, exact: true }).click();
+      // The test robot scrolls on its own while buttons still move. A finger does not.
+      await page.evaluate(() => scrollTo(0, 0));
       await expect(page.locator("[data-img]")).toBeInViewport({ ratio: 0.99 });
     }
     await page.getByRole("button", { name: "Close the file" }).click();
