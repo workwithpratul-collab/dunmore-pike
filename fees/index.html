@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#12302A" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/dunmore-pike/share.jpg"
+/>
+<meta
+  property="og:image:alt"
+  content="A walnut table in morning light, covered with crash photos, bills and a cracked phone"
+/>
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // The heading shows at once. The rest waits until its tool is built, so nothing jumps. Never longer than 3 seconds.
+  if (document.documentElement.dataset.root === "../") {
+    document.documentElement.classList.add("tool");
+    setTimeout(() => document.documentElement.classList.remove("tool"), 3000);
+  }
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = ["", "cases", "trucks", "fees", "next", "people", "check", "es", "desk"];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>Fees: nothing unless we recover money | Dunmore Pike (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/brygada-1918-latin-wght-normal-DoPEqETX.woff2">
+    <meta
+      name="description"
+      content="No fee unless we recover money for you. See the order a recovery is paid in, with your own example number."
+    />
+    <script type="module" crossorigin src="../assets/chrome-D3E9s3tS.js"></script>
+    <script type="module" crossorigin src="../assets/page-BPWM8BHZ.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/chrome-h0IvvWsv.css">
+    <link rel="stylesheet" crossorigin href="../assets/page-BAEjwe71.css">
+  </head>
+  <body data-at="fees">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../">Dunmore Pike<span>Injury law</span></a>
+  <nav class="tabs" aria-label="Main">
+    <a href="../cases/">What we handle</a>
+    <a href="../trucks/">Truck crashes</a>
+    <a href="../fees/" aria-current="page">Fees</a>
+    <a href="../next/">What happens next</a>
+    <a href="../people/">People</a>
+    <a href="../es/" lang="es" hreflang="es">Español</a>
+  </nav>
+  <a class="top-call" href="tel:+12105550138">(210) 555-0138</a>
+  <a class="button small" href="../check/">Check my case</a>
+  <button
+    class="menu-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    aria-label="Open menu"
+  >
+    <i></i><i></i>
+  </button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../">Home</a>
+    <a href="../cases/">What we handle</a>
+    <a href="../trucks/">Truck crashes</a>
+    <a href="../fees/" aria-current="page">Fees</a>
+    <a href="../next/">What happens next</a>
+    <a href="../people/">People</a>
+    <a href="../es/" lang="es" hreflang="es">Español</a>
+  </nav>
+  <p><a href="tel:+12105550138">(210) 555-0138</a><br />Day and night, in English and Spanish</p>
+</div>
+
+    <main id="main">
+      <header class="intro wrap">
+        <h1>You owe no fee <br />unless we win you money</h1>
+        <p class="lead">
+          Our fee is a share of what we recover. It is written in the agreement you sign, in plain
+          words, before any work starts.
+        </p>
+      </header>
+      <section class="split wrap" id="split" aria-label="Example split of a recovery">
+        <div class="split-top">
+          <label for="amount">Pick an example amount</label>
+          <output class="split-sum serif" for="amount">$60,000</output>
+          <input id="amount" type="range" min="10" max="300" value="60" step="5" />
+        </div>
+        <div class="split-bar" aria-hidden="true">
+          <i class="fee"></i><i class="costs"></i><i class="medical"></i><i class="you"></i>
+        </div>
+        <dl class="split-list">
+          <div>
+            <dt>Our fee, one third</dt>
+            <dd data-part="fee"></dd>
+          </div>
+          <div>
+            <dt>Case costs</dt>
+            <dd data-part="costs"></dd>
+          </div>
+          <div>
+            <dt>Medical bills</dt>
+            <dd data-part="medical"></dd>
+          </div>
+          <div class="you">
+            <dt>You</dt>
+            <dd data-part="you"></dd>
+          </div>
+        </dl>
+        <p class="small-print">
+          This only shows the order money is paid in. It is not what your case is worth, and nobody
+          can tell you that from a website. The fee, costs and bills here are sample numbers.
+        </p>
+      </section>
+      <section class="band wrap two">
+        <div class="beside">
+          <h2>What costs what</h2>
+          <figure class="shot shot-tall">
+            <img
+              src="../close/bill.webp"
+              alt="A sample repair estimate, a hospital bill and a pharmacy receipt"
+              width="1600"
+              height="1200"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+        <ul class="plain">
+          <li>
+            <b>The first call</b><span>Free, and it stays free if we are not the right firm.</span>
+          </li>
+          <li>
+            <b>The crash report, records, experts</b
+            ><span>We pay as the case goes. They come back to us only out of a recovery.</span>
+          </li>
+          <li>
+            <b>If we recover nothing</b
+            ><span
+              >You owe no fee. Your agreement says what happens with costs. Ask us to read that line
+              aloud.</span
+            >
+          </li>
+          <li>
+            <b>If we go to court</b
+            ><span
+              >The share can change if a lawsuit is filed. The number is in the agreement from day
+              one.</span
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="band tint">
+        <div class="wrap two">
+          <h2>Ask any firm these four things</h2>
+          <ol class="count">
+            <li>Is your share taken before or after the costs?</li>
+            <li>Do I owe costs if we lose?</li>
+            <li>Who will talk to my doctors about the bills?</li>
+            <li>Who will I speak to when I call, by name?</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+  <div class="foot-in">
+    <p class="foot-line">Bring it all.<br />We will sort it.</p>
+    <div class="foot-act">
+      <a class="button" href="../check/">Check my case</a>
+      <a class="foot-tel" href="tel:+12105550138">(210) 555-0138</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Your case</h2>
+        <a href="../cases/">What we handle</a><a href="../trucks/">Truck crashes</a
+        ><a href="../check/">Check my case</a>
+      </div>
+      <div>
+        <h2>Before you decide</h2>
+        <a href="../fees/">Fees</a><a href="../next/">What happens next</a
+        ><a href="../people/">People</a><a href="../es/" lang="es" hreflang="es">Español</a>
+      </div>
+      <div>
+        <h2>For the office</h2>
+        <a href="../desk/">The intake desk</a>
+      </div>
+    </nav>
+    <p class="foot-small">
+      <strong>Concept website.</strong> Dunmore Pike is not a real law firm. Names, numbers, papers
+      and photos are made up, and every picture is a 3D render. Nothing here is legal advice. Car
+      model based on “Car Concept” by Khronos Group and Darmstadt Graphics Group,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed. Designed and
+      built by <a href="https://pratul.dev">pratul.dev</a>.
+    </p>
+  </div>
+</footer>
+<div class="reach" data-reach>
+  <a href="tel:+12105550138">Call</a>
+  <a href="../check/">Check my case</a>
+</div>
+
+  </body>
+</html>

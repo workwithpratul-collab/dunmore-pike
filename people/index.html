@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#12302A" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/dunmore-pike/share.jpg"
+/>
+<meta
+  property="og:image:alt"
+  content="A walnut table in morning light, covered with crash photos, bills and a cracked phone"
+/>
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // The heading shows at once. The rest waits until its tool is built, so nothing jumps. Never longer than 3 seconds.
+  if (document.documentElement.dataset.root === "../") {
+    document.documentElement.classList.add("tool");
+    setTimeout(() => document.documentElement.classList.remove("tool"), 3000);
+  }
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = ["", "cases", "trucks", "fees", "next", "people", "check", "es", "desk"];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>People | Dunmore Pike (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/brygada-1918-latin-wght-normal-DoPEqETX.woff2">
+    <meta
+      name="description"
+      content="Who answers the phone, who reads your file, and who stands up in court."
+    />
+    <script type="module" crossorigin src="../assets/chrome-D3E9s3tS.js"></script>
+    <script type="module" crossorigin src="../assets/page-BPWM8BHZ.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/chrome-h0IvvWsv.css">
+    <link rel="stylesheet" crossorigin href="../assets/page-BAEjwe71.css">
+  </head>
+  <body data-at="people">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../">Dunmore Pike<span>Injury law</span></a>
+  <nav class="tabs" aria-label="Main">
+    <a href="../cases/">What we handle</a>
+    <a href="../trucks/">Truck crashes</a>
+    <a href="../fees/">Fees</a>
+    <a href="../next/">What happens next</a>
+    <a href="../people/" aria-current="page">People</a>
+    <a href="../es/" lang="es" hreflang="es">Español</a>
+  </nav>
+  <a class="top-call" href="tel:+12105550138">(210) 555-0138</a>
+  <a class="button small" href="../check/">Check my case</a>
+  <button
+    class="menu-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    aria-label="Open menu"
+  >
+    <i></i><i></i>
+  </button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../">Home</a>
+    <a href="../cases/">What we handle</a>
+    <a href="../trucks/">Truck crashes</a>
+    <a href="../fees/">Fees</a>
+    <a href="../next/">What happens next</a>
+    <a href="../people/" aria-current="page">People</a>
+    <a href="../es/" lang="es" hreflang="es">Español</a>
+  </nav>
+  <p><a href="tel:+12105550138">(210) 555-0138</a><br />Day and night, in English and Spanish</p>
+</div>
+
+    <main id="main">
+      <section class="crew wrap" id="crew">
+        <header>
+          <h1>You will know our names</h1>
+          <p class="lead">
+            Three people on every file, and you get all three numbers. Tap what is on your mind and
+            see who answers.
+          </p>
+        </header>
+        <div class="crew-asks" role="group" aria-label="What is on your mind?"></div>
+        <div class="people">
+          <article data-who="first">
+            <div class="face" role="img" aria-label="Space for a photo of the first contact">
+              <span>Real photo here</span>
+            </div>
+            <div>
+              <h2>Your first call</h2>
+              <p>Picks up day or night, in English or Spanish, and writes it all down once.</p>
+            </div>
+          </article>
+          <article data-who="manager">
+            <div class="face" role="img" aria-label="Space for a photo of the case manager">
+              <span>Real photo here</span>
+            </div>
+            <div>
+              <h2>Your case manager</h2>
+              <p>
+                Knows where every bill is. Calls you every two weeks, even when there is no news.
+              </p>
+            </div>
+          </article>
+          <article data-who="attorney">
+            <div class="face" role="img" aria-label="Space for a photo of the attorney">
+              <span>Real photo here</span>
+            </div>
+            <div>
+              <h2>Your attorney</h2>
+              <p>Reads your file, signs the letters, and stands up in court if it comes to that.</p>
+            </div>
+          </article>
+        </div>
+        <div class="crew-says" aria-live="polite"></div>
+      </section>
+      <section class="band dark-band">
+        <div class="wrap two">
+          <h2>Results and reviews</h2>
+          <div>
+            <p class="lead">
+              Empty on purpose. This is a concept, so there are no cases to show and we will not
+              invent any.
+            </p>
+            <p class="gap on-dark-2">
+              A real firm's results go here with the facts behind them, as the State Bar of Texas
+              asks, and its reviews link to where they were written.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="band wrap two">
+        <div class="beside">
+          <h2>Come by</h2>
+          <figure class="shot">
+            <img
+              src="../close/shut.webp"
+              alt="A closed case file with a label, next to a pen and a phone"
+              width="1600"
+              height="1200"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+        <div>
+          <p class="lead">Sample Building, near the courthouse<br />San Antonio, Texas</p>
+          <p class="gap">
+            Monday to Friday, 8 to 6. If you cannot drive or walk yet, we come to you, at home or in
+            hospital, once you ask us to.
+          </p>
+          <p class="gap">
+            <a class="button" href="../check/">Check my case</a>
+            <a class="link" href="tel:+12105550138">(210) 555-0138</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+  <div class="foot-in">
+    <p class="foot-line">Bring it all.<br />We will sort it.</p>
+    <div class="foot-act">
+      <a class="button" href="../check/">Check my case</a>
+      <a class="foot-tel" href="tel:+12105550138">(210) 555-0138</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Your case</h2>
+        <a href="../cases/">What we handle</a><a href="../trucks/">Truck crashes</a
+        ><a href="../check/">Check my case</a>
+      </div>
+      <div>
+        <h2>Before you decide</h2>
+        <a href="../fees/">Fees</a><a href="../next/">What happens next</a
+        ><a href="../people/">People</a><a href="../es/" lang="es" hreflang="es">Español</a>
+      </div>
+      <div>
+        <h2>For the office</h2>
+        <a href="../desk/">The intake desk</a>
+      </div>
+    </nav>
+    <p class="foot-small">
+      <strong>Concept website.</strong> Dunmore Pike is not a real law firm. Names, numbers, papers
+      and photos are made up, and every picture is a 3D render. Nothing here is legal advice. Car
+      model based on “Car Concept” by Khronos Group and Darmstadt Graphics Group,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed. Designed and
+      built by <a href="https://pratul.dev">pratul.dev</a>.
+    </p>
+  </div>
+</footer>
+<div class="reach" data-reach>
+  <a href="tel:+12105550138">Call</a>
+  <a href="../check/">Check my case</a>
+</div>
+
+  </body>
+</html>
