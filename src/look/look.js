@@ -71,6 +71,15 @@ const FACTS = [
   [-0.04, "He will say you ran the light.", "We will have all five records before he does."],
 ];
 
+/** Without 3D the page still shows its picture and its words. */
+const plain = () => {
+  root.classList.add("is-open", "is-read", "is-plain");
+  stage.style.background = `url(${base}d/079.webp) 50% 78% / cover`;
+};
+if (!document.createElement("canvas").getContext("webgl2")) {
+  plain();
+  throw new Error("This browser has no WebGL 2, so the still version is shown");
+}
 const glass = new Glass(/** @type {HTMLCanvasElement} */ ($("glass")));
 const lines = /** @type {HTMLCanvasElement} */ ($("lines"));
 const pen = /** @type {CanvasRenderingContext2D} */ (lines.getContext("2d"));
@@ -308,6 +317,7 @@ $("again").addEventListener("click", () =>
 );
 
 // ---------- the shot
+let way = 0;
 let then = 0;
 let nudge = 0;
 function loop(/** @type {number} */ now) {
@@ -324,7 +334,11 @@ function loop(/** @type {number} */ now) {
   const y = -track.getBoundingClientRect().top;
   if (y > room + 40) return; // the scene has left the screen
   const full = stage.offsetHeight;
-  const out = clamp(y / (full * 1.55)); // out of the car
+  // the way out of the car follows the thumb with a little weight
+  const goal = clamp(y / (full * 1.55));
+  way += (goal - way) * (1 - Math.exp(-dt * 11));
+  if (Math.abs(goal - way) < 0.0004) way = goal;
+  const out = way;
   glass.open = clamp(t / 0.9);
   if (t > 0.5) root.classList.add("is-open");
   state.drive = calm ? 1 : clamp(t / 4.6);
