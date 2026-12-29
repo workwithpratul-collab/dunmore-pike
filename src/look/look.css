@@ -626,22 +626,15 @@ h1 span {
     transition-delay: 0s !important;
   }
 }
-
-/* soon:start */
-.soon {
-  display: none;
-}
-@media (min-aspect-ratio: 9/10) {
-  .soon {
-    display: grid;
-    place-content: center;
-    text-align: center;
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    padding: 2rem;
-    font-size: 1.5rem;
-    background: #060606;
+@media (min-width: 56rem) and (min-aspect-ratio: 1/1) {
+  .top {
+    padding-bottom: 3.4rem;
+    background: linear-gradient(#060606f2, #060606b0 45%, #06060600);
+  }
+  .case p {
+    margin-top: 1rem;
+  }
+  .clock {
+    width: min(34rem, 36vw);
   }
 }
-/* soon:end */

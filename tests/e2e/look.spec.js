@@ -1,10 +1,6 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("first look", () => {
-  test.skip(
-    ({ viewport }) => (viewport?.width ?? 0) > (viewport?.height ?? 0),
-    "the desktop films are still rendering",
-  );
   test.setTimeout(90000);
   test("the office, the case file and the crash all answer", async ({ page }) => {
     /** @type {string[]} */

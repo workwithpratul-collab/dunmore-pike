@@ -159,7 +159,8 @@ function fly(n, back) {
 }
 /** @param {string} n */
 async function lift(n) {
-  if (page === n) return void (drop(), ($("say").textContent = "Tap a page to pick it up."));
+  if (page === n)
+    return void (drop(), ($("say").textContent = "Pick up a page to see what it proves."));
   page = n;
   for (const b of $("case").querySelectorAll("[data-paper]"))
     b.setAttribute("aria-pressed", String(b.getAttribute("data-paper") === n));
@@ -183,7 +184,7 @@ function shut() {
   $("case").inert = true;
   $("words").inert = false;
   root.classList.remove("is-case");
-  $("say").textContent = "Tap a page to pick it up.";
+  $("say").textContent = "Pick up a page to see what it proves.";
   film.currentTime = LIT;
   $("open").focus({ preventScroll: true });
 }
