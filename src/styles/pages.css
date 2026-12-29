@@ -1544,3 +1544,18 @@ a[href^="tel:"] {
     padding-block: 0.3rem;
   }
 }
+/* Phones of the usual height: a little less air, so each part is one screen. */
+@media (max-width: 47rem) and (max-height: 58rem) and (min-height: 45.01rem) {
+  .band {
+    padding-block: 3rem;
+  }
+  .plain li {
+    padding: 0.8rem 0;
+  }
+  .shot {
+    height: 8.6rem;
+  }
+  .fade-list li {
+    min-height: 6rem;
+  }
+}
